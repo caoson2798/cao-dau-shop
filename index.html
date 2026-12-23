@@ -83,6 +83,17 @@
 </head>
 <body class="antialiased selection:bg-blue-600 selection:text-white">
 
+  <!-- ==================== GLOBAL CLOUD LOADING BAR ==================== -->
+  <div id="globalLoadingOverlay" class="hidden fixed top-0 left-0 right-0 z-[70] pointer-events-none">
+    <div class="w-full h-1.5 qr-loading-bar bg-blue-950/90"></div>
+    <div class="max-w-7xl mx-auto px-4 pt-3 flex justify-center">
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#09204d]/95 border border-blue-400/50 shadow-xl shadow-blue-950/70 backdrop-blur-md">
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-400 animate-ping"></span>
+        <span id="globalLoadingText" class="text-xs font-semibold text-blue-100">Đang tải dữ liệu mới nhất từ máy chủ...</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== STICKY BLUE HEADER / MENU ==================== -->
   <header class="sticky top-0 z-40 nav-blue-gradient border-b border-blue-400/25 shadow-lg shadow-blue-950/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -678,9 +689,15 @@
             <div class="text-xs text-blue-100 leading-relaxed">
               <strong>Load ảnh trực tiếp từ máy tính của bạn:</strong> Bấm <em>Chọn ảnh từ máy</em> ở banner hoặc từng sản phẩm để thay ngay bằng ảnh thật của xưởng CAO ĐẬU. Khi chạy local, bạn cũng có thể thay trực tiếp file trong thư mục <code class="text-blue-300">images/</code>.
             </div>
-            <button id="btnResetProducts" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium shrink-0 cursor-pointer">
-              Khôi phục mặc định
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btnSyncCloudProducts" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer">
+                <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                Đồng bộ lên Sheet/Drive
+              </button>
+              <button id="btnResetProducts" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium cursor-pointer">
+                Khôi phục mặc định
+              </button>
+            </div>
           </div>
 
           <!-- Hero Banner Picker -->
@@ -798,9 +815,15 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-sm font-semibold text-white">Danh Sách Bài Viết Đã Đăng (<span id="adminPostCount">0</span>)</h4>
-              <button id="btnResetPosts" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 transition cursor-pointer">
-                Khôi phục bài mẫu
-              </button>
+              <div class="flex items-center gap-2">
+                <button id="btnSyncCloudPosts" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer">
+                  <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                  Đồng bộ bài viết lên Cloud
+                </button>
+                <button id="btnResetPosts" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 transition cursor-pointer">
+                  Khôi phục bài mẫu
+                </button>
+              </div>
             </div>
             <div id="adminPostsList" class="space-y-3"></div>
           </div>
@@ -1033,38 +1056,187 @@
     // 3. MÃ NGUỒN GOOGLE APPS SCRIPT (BACKEND GHI GOOGLE SHEET + GỬI EMAIL)
     // =========================================================================
     const APPS_SCRIPT_TEMPLATE = `// ============================================================
-// GOOGLE APPS SCRIPT - BACKEND CAO ĐẬU (GOOGLE SHEET + EMAIL)
-// Dán toàn bộ code này vào Extensions -> Apps Script của Google Sheet
+// GOOGLE APPS SCRIPT V2 - BACKEND CAO ĐẬU (ĐỒNG BỘ ONLINE FULL)
+// Lưu Đơn Hàng + Sản Phẩm + Bài Viết vào Google Sheet
+// Tự động upload Ảnh lên Google Drive & Gửi Email thông báo
 // ============================================================
 
-const SHEET_NAME = "DonHangCaoDau";
-const SELLER_EMAIL = "thay-bang-email-cua-ban@gmail.com"; // <-- ĐỔI EMAIL NGƯỜI BÁN TẠI ĐÂY
+const ORDER_SHEET = "DonHangCaoDau";
+const PRODUCT_SHEET = "SanPhamCaoDau";
+const POST_SHEET = "BaiVietCaoDau";
+const CONFIG_SHEET = "CauHinhCaoDau";
+const DRIVE_FOLDER_NAME = "CaoDau_Images";
+const ADMIN_PIN = "02111996";
+const SELLER_EMAIL = "ygiangson@gmail.com"; // <-- ĐỔI EMAIL NGƯỜI BÁN TẠI ĐÂY
 
+// 1. TẢI DỮ LIỆU ONLINE CHO MỌI MÁY KHÁCH (doGet)
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const res = { ok: true, heroImage: "", products: [], posts: [], publicConfig: {} };
+
+    // Đọc cấu hình chung + ảnh Hero
+    const cfgSheet = ss.getSheetByName(CONFIG_SHEET);
+    if (cfgSheet && cfgSheet.getLastRow() >= 2) {
+      const rows = cfgSheet.getRange(2, 1, cfgSheet.getLastRow() - 1, 2).getValues();
+      rows.forEach(r => {
+        const k = String(r[0] || "").trim();
+        const v = String(r[1] || "");
+        if (k === "heroImage") res.heroImage = v;
+        if (["bankId", "accountNo", "accountName", "sellerEmail"].indexOf(k) !== -1) {
+          res.publicConfig[k] = v;
+        }
+      });
+    }
+
+    // Đọc danh sách sản phẩm
+    const prodSheet = ss.getSheetByName(PRODUCT_SHEET);
+    if (prodSheet && prodSheet.getLastRow() >= 2) {
+      const rows = prodSheet.getRange(2, 1, prodSheet.getLastRow() - 1, 13).getValues();
+      res.products = rows.filter(r => r[0] && r[1]).map(r => ({
+        id: String(r[0]),
+        name: String(r[1]),
+        category: String(r[2] || "Nhẫn Đậu Bạc"),
+        price: Number(r[3]) || 0,
+        oldPrice: Number(r[4]) || 0,
+        purity: String(r[5] || "Bạc Ta 999"),
+        weight: String(r[6] || "Chế tác chuẩn"),
+        craftHours: String(r[7] || "Thủ công CAO ĐẬU"),
+        badge: String(r[8] || "Độc bản"),
+        image: String(r[9] || ""),
+        variants: String(r[10] || "Tiêu chuẩn").split("|").map(s => s.trim()).filter(Boolean),
+        shortDesc: String(r[11] || ""),
+        description: String(r[12] || "")
+      }));
+    }
+
+    // Đọc danh sách bài viết
+    const postSheet = ss.getSheetByName(POST_SHEET);
+    if (postSheet && postSheet.getLastRow() >= 2) {
+      const rows = postSheet.getRange(2, 1, postSheet.getLastRow() - 1, 7).getValues();
+      res.posts = rows.filter(r => r[0] && r[1]).map(r => ({
+        id: String(r[0]),
+        title: String(r[1]),
+        category: String(r[2] || "Lịch sử làng nghề"),
+        author: String(r[3] || "Nghệ nhân CAO ĐẬU"),
+        createdAt: String(r[4] || ""),
+        cover: String(r[5] || ""),
+        excerpt: String(r[6] || "").split("|||")[0] || "",
+        content: String(r[6] || "").split("|||")[1] || String(r[6] || "")
+      }));
+    }
+
+    return ContentService.createTextOutput(JSON.stringify(res))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// Helper: Lưu ảnh Base64 lên Google Drive & trả về link hiển thị nhanh
+function uploadImageIfBase64(imgStr, filePrefix) {
+  if (!imgStr || typeof imgStr !== "string" || imgStr.indexOf("data:image/") !== 0) {
+    return imgStr || "";
+  }
+  const parts = imgStr.split(",");
+  const mimeMatch = parts[0].match(/data:(image\/[a-zA-Z0-9+.-]+);base64/);
+  const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+  const ext = mime.indexOf("png") !== -1 ? "png" : "jpg";
+  const bytes = Utilities.base64Decode(parts[1]);
+  const blob = Utilities.newBlob(bytes, mime, filePrefix + "_" + Date.now() + "." + ext);
+
+  let folderIter = DriveApp.getFoldersByName(DRIVE_FOLDER_NAME);
+  let folder = folderIter.hasNext() ? folderIter.next() : DriveApp.createFolder(DRIVE_FOLDER_NAME);
+  const file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return "https://lh3.googleusercontent.com/d/" + file.getId() + "=w1000";
+}
+
+// 2. XỬ LÝ GHI ĐƠN HÀNG, BÁO MAIL & ĐỒNG BỘ SẢN PHẨM / BÀI VIẾT (doPost)
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
+    const now = Utilities.formatDate(new Date(), "Asia/Ho_Chi_Minh", "dd/MM/yyyy HH:mm:ss");
 
-    if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow([
-        "Thời gian",
-        "Mã đơn hàng",
-        "Tên người mua",
-        "Số điện thoại",
-        "Địa chỉ",
-        "Sản phẩm",
-        "Số lượng",
-        "Tổng giá (VNĐ)",
-        "Hình thức thanh toán",
-        "Trạng thái",
-        "Ghi chú"
-      ]);
-      sheet.getRange(1, 1, 1, 11).setFontWeight("bold").setBackground("#123b8a").setFontColor("#ffffff");
+    // --- A. ĐỒNG BỘ SẢN PHẨM, ẢNH, BÀI VIẾT & CẤU HÌNH TỪ ADMIN ---
+    if (data.action === "sync_store") {
+      if (String(data.pin) !== ADMIN_PIN) {
+        return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Sai mã PIN" }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+
+      // 1) Lưu Cấu hình + Ảnh Hero
+      let cfgSheet = ss.getSheetByName(CONFIG_SHEET);
+      if (!cfgSheet) cfgSheet = ss.insertSheet(CONFIG_SHEET);
+      cfgSheet.clear();
+      const heroUrl = uploadImageIfBase64(data.heroImage, "hero");
+      const cfg = data.publicConfig || {};
+      cfgSheet.appendRow(["Key", "Value"]);
+      cfgSheet.appendRow(["heroImage", heroUrl]);
+      cfgSheet.appendRow(["bankId", cfg.bankId || "MB"]);
+      cfgSheet.appendRow(["accountNo", cfg.accountNo || ""]);
+      cfgSheet.appendRow(["accountName", cfg.accountName || ""]);
+      cfgSheet.appendRow(["sellerEmail", cfg.sellerEmail || SELLER_EMAIL]);
+
+      // 2) Lưu Sản phẩm (tự up ảnh mới lên Drive)
+      if (Array.isArray(data.products)) {
+        let prodSheet = ss.getSheetByName(PRODUCT_SHEET);
+        if (!prodSheet) prodSheet = ss.insertSheet(PRODUCT_SHEET);
+        prodSheet.clear();
+        prodSheet.appendRow(["ID", "Tên", "Danh mục", "Giá", "Giá cũ", "Tuổi bạc", "Trọng lượng", "Chế tác", "Nhãn", "Ảnh URL", "Phiên bản", "Mô tả ngắn", "Mô tả chi tiết"]);
+        data.products.forEach((p, idx) => {
+          const imgUrl = uploadImageIfBase64(p.image, "sp_" + idx);
+          prodSheet.appendRow([
+            p.id || ("CD-" + idx),
+            p.name || "",
+            p.category || "Nhẫn Đậu Bạc",
+            Number(p.price) || 0,
+            Number(p.oldPrice) || 0,
+            p.purity || "Bạc Ta 999",
+            p.weight || "Chế tác chuẩn",
+            p.craftHours || "Thủ công CAO ĐẬU",
+            p.badge || "Độc bản",
+            imgUrl,
+            Array.isArray(p.variants) ? p.variants.join(" | ") : "Tiêu chuẩn",
+            p.shortDesc || "",
+            p.description || ""
+          ]);
+        });
+      }
+
+      // 3) Lưu Bài viết (tự up ảnh bìa lên Drive)
+      if (Array.isArray(data.posts)) {
+        let postSheet = ss.getSheetByName(POST_SHEET);
+        if (!postSheet) postSheet = ss.insertSheet(POST_SHEET);
+        postSheet.clear();
+        postSheet.appendRow(["ID", "Tiêu đề", "Chuyên mục", "Tác giả", "Ngày đăng", "Ảnh bìa URL", "Tóm tắt ||| Nội dung"]);
+        data.posts.forEach((post, idx) => {
+          const coverUrl = uploadImageIfBase64(post.cover, "post_" + idx);
+          postSheet.appendRow([
+            post.id || ("POST-" + idx),
+            post.title || "",
+            post.category || "Lịch sử làng nghề",
+            post.author || "Nghệ nhân CAO ĐẬU",
+            post.createdAt || now,
+            coverUrl,
+            (post.excerpt || "") + "|||" + (post.content || "")
+          ]);
+        });
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, message: "Đã đồng bộ toàn bộ dữ liệu lên Google Sheet & Drive" }))
+        .setMimeType(ContentService.MimeType.JSON);
     }
 
-    const now = Utilities.formatDate(new Date(), "Asia/Ho_Chi_Minh", "dd/MM/yyyy HH:mm:ss");
+    // --- B. ĐƠN HÀNG (COD / QR) ---
+    let sheet = ss.getSheetByName(ORDER_SHEET);
+    if (!sheet) {
+      sheet = ss.insertSheet(ORDER_SHEET);
+      sheet.appendRow(["Thời gian", "Mã đơn hàng", "Tên người mua", "Số điện thoại", "Địa chỉ", "Sản phẩm", "Số lượng", "Tổng giá (VNĐ)", "Hình thức thanh toán", "Trạng thái", "Ghi chú"]);
+      sheet.getRange(1, 1, 1, 11).setFontWeight("bold").setBackground("#123b8a").setFontColor("#ffffff");
+    }
 
     if (data.action === "create_order") {
       sheet.appendRow([
@@ -1080,10 +1252,7 @@ function doPost(e) {
         data.status || "Chờ xác nhận",
         data.note || ""
       ]);
-
-      return ContentService.createTextOutput(
-        JSON.stringify({ ok: true, message: "Đã lưu đơn vào Google Sheet" })
-      ).setMimeType(ContentService.MimeType.JSON);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
     }
 
     if (data.action === "confirm_transfer") {
@@ -1096,21 +1265,8 @@ function doPost(e) {
           break;
         }
       }
-
       if (!updated) {
-        sheet.appendRow([
-          now,
-          data.orderCode || "",
-          data.buyerName || "",
-          "'" + (data.buyerPhone || ""),
-          data.buyerAddress || "",
-          data.productDisplay || "",
-          data.quantity || 1,
-          data.totalPrice || 0,
-          "Chuyển khoản QR",
-          "Khách báo ĐÃ CHUYỂN KHOẢN QR",
-          data.note || ""
-        ]);
+        sheet.appendRow([now, data.orderCode || "", data.buyerName || "", "'" + (data.buyerPhone || ""), data.buyerAddress || "", data.productDisplay || "", data.quantity || 1, data.totalPrice || 0, "Chuyển khoản QR", "Khách báo ĐÃ CHUYỂN KHOẢN QR", data.note || ""]);
       }
 
       const targetEmail = data.sellerEmail || SELLER_EMAIL;
@@ -1122,7 +1278,7 @@ function doPost(e) {
             "<p style='margin:4px 0 0;font-size:13px;opacity:0.9'>Mã đơn: <b>" + data.orderCode + "</b> • " + now + "</p>" +
           "</div>" +
           "<div style='padding:20px;background:#f8fafc;color:#0f172a;font-size:14px;line-height:1.6'>" +
-            "<p>Khách hàng vừa bấm <b>Đã chuyển khoản</b> trên website CAO ĐẬU. Vui lòng kiểm tra biến động số dư:</p>" +
+            "<p>Khách hàng vừa bấm <b>Đã chuyển khoản</b> trên website CAO ĐẬU:</p>" +
             "<table style='width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0'>" +
               "<tr><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'><b>Người mua</b></td><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'>" + data.buyerName + "</td></tr>" +
               "<tr><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'><b>Số điện thoại</b></td><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'>" + data.buyerPhone + "</td></tr>" +
@@ -1134,24 +1290,13 @@ function doPost(e) {
           "</div>" +
         "</div>";
 
-      MailApp.sendEmail({
-        to: targetEmail,
-        subject: subject,
-        htmlBody: htmlBody
-      });
-
-      return ContentService.createTextOutput(
-        JSON.stringify({ ok: true, message: "Đã cập nhật Sheet và gửi mail tới " + targetEmail })
-      ).setMimeType(ContentService.MimeType.JSON);
+      MailApp.sendEmail({ to: targetEmail, subject: subject, htmlBody: htmlBody });
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
     }
 
-    return ContentService.createTextOutput(
-      JSON.stringify({ ok: false, error: "Action không hợp lệ" })
-    ).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Action không hợp lệ" })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
-    return ContentService.createTextOutput(
-      JSON.stringify({ ok: false, error: err.message })
-    ).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message })).setMimeType(ContentService.MimeType.JSON);
   }
 }`;
 
@@ -1333,6 +1478,89 @@ function doPost(e) {
         return { syncedRemote: true, mode: "remote" };
       } catch (err) {
         return { syncedRemote: false, mode: "error", error: err.message };
+      }
+    }
+
+    function setGlobalLoading(show, text = "Đang tải dữ liệu mới nhất từ Google Sheet...") {
+      const overlay = document.getElementById("globalLoadingOverlay");
+      const label = document.getElementById("globalLoadingText");
+      if (!overlay) return;
+      if (label) label.textContent = text;
+      overlay.classList.toggle("hidden", !show);
+    }
+
+    // Tải sản phẩm, ảnh & bài viết mới nhất từ Google Sheet (hiển thị thanh loading)
+    async function loadStoreFromCloud() {
+      const url = (state.config.scriptUrl || "").trim();
+      if (!url || !url.startsWith("https://")) return;
+
+      setGlobalLoading(true, "Đang tải sản phẩm & bài viết mới nhất từ CAO ĐẬU...");
+      try {
+        const res = await fetch(url, { method: "GET" });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.heroImage) state.heroImage = data.heroImage;
+          if (Array.isArray(data.products) && data.products.length > 0) {
+            state.products = data.products;
+          }
+          if (Array.isArray(data.posts) && data.posts.length > 0) {
+            state.posts = data.posts;
+          }
+          if (data.publicConfig) {
+            state.config = { ...state.config, ...data.publicConfig, scriptUrl: url };
+          }
+          persistState();
+          renderHero();
+          renderProducts();
+          renderArticles();
+          populateConfigForm();
+          if (state.adminUnlocked) {
+            renderAdminProducts();
+            renderAdminPosts();
+          }
+        }
+      } catch (err) {
+        // Giữ dữ liệu cache cục bộ nếu mạng chậm hoặc chưa deploy V2
+      } finally {
+        setGlobalLoading(false);
+      }
+    }
+
+    // Đẩy sản phẩm, ảnh & bài viết từ Admin lên Google Sheet + Drive
+    async function syncStoreToCloud(silent = false) {
+      const url = (state.config.scriptUrl || "").trim();
+      if (!url || !url.startsWith("https://")) {
+        if (!silent) showToast("Chưa dán URL Google Apps Script ở Tab 4 nên mới lưu tạm trên máy này.", "info");
+        return false;
+      }
+
+      setGlobalLoading(true, "Đang đồng bộ ảnh & dữ liệu lên Google Sheet / Drive...");
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "sync_store",
+            pin: ADMIN_PIN,
+            heroImage: state.heroImage,
+            products: state.products,
+            posts: state.posts,
+            publicConfig: {
+              bankId: state.config.bankId,
+              accountNo: state.config.accountNo,
+              accountName: state.config.accountName,
+              sellerEmail: state.config.sellerEmail
+            }
+          })
+        });
+        if (!silent) showToast("Đã đồng bộ lên Google Sheet & Drive! Mọi máy mở web sẽ thấy dữ liệu mới.", "success");
+        return true;
+      } catch (err) {
+        if (!silent) showToast("Lỗi đồng bộ Cloud: " + err.message, "error");
+        return false;
+      } finally {
+        setGlobalLoading(false);
       }
     }
 
@@ -1857,6 +2085,7 @@ function doPost(e) {
               renderProducts();
               renderAdminProducts();
               showToast(`Đã cập nhật ảnh cho "${target.name}"!`, "success");
+              syncStoreToCloud(true);
             }
           } catch (err) {
             showToast(err.message, "error");
@@ -1872,6 +2101,7 @@ function doPost(e) {
             persistState();
             renderProducts();
             showToast("Đã cập nhật tên sản phẩm.", "success");
+            syncStoreToCloud(true);
           }
         });
       });
@@ -1885,6 +2115,7 @@ function doPost(e) {
             persistState();
             renderProducts();
             showToast("Đã cập nhật giá bán.", "success");
+            syncStoreToCloud(true);
           }
         });
       });
@@ -1900,6 +2131,7 @@ function doPost(e) {
           renderProducts();
           renderAdminProducts();
           showToast("Đã xóa sản phẩm.", "info");
+          syncStoreToCloud(true);
         });
       });
 
@@ -2137,6 +2369,7 @@ function doPost(e) {
           renderArticles();
           renderAdminPosts();
           showToast("Đã xóa bài viết.", "info");
+          syncStoreToCloud(true);
         });
       });
     }
@@ -2182,6 +2415,7 @@ function doPost(e) {
       renderArticles();
       renderAdminPosts();
       resetPostEditor();
+      syncStoreToCloud(true);
     }
 
     function switchAdminTab(tabName) {
@@ -2330,6 +2564,7 @@ function doPost(e) {
           persistState();
           renderHero();
           showToast("Đã cập nhật ảnh Banner trang chủ!", "success");
+          syncStoreToCloud(true);
         } catch (err) {
           showToast(err.message, "error");
         }
@@ -2377,6 +2612,7 @@ function doPost(e) {
         renderProducts();
         renderAdminProducts();
         showToast(`Đã thêm "${name}" lên trang trưng bày!`, "success");
+        syncStoreToCloud(true);
       });
 
       document.getElementById("btnResetProducts").addEventListener("click", () => {
@@ -2399,6 +2635,7 @@ function doPost(e) {
         persistState();
         renderAdminOrders();
         showToast("Đã lưu cấu hình Google Sheet & VietQR!", "success");
+        syncStoreToCloud(true);
       });
 
       document.getElementById("btnCopyAppsScript").addEventListener("click", () => {
@@ -2443,7 +2680,13 @@ function doPost(e) {
         });
       });
 
+      document.getElementById("btnSyncCloudProducts").addEventListener("click", () => syncStoreToCloud(false));
+      document.getElementById("btnSyncCloudPosts").addEventListener("click", () => syncStoreToCloud(false));
+
       if (window.lucide) lucide.createIcons();
+
+      // Tự động tải dữ liệu online từ Google Sheet nếu đã cấu hình scriptUrl
+      loadStoreFromCloud();
     }
 
     document.addEventListener("DOMContentLoaded", initApp);
