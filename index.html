@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAO ĐẬU — Tinh Hoa Trang Sức Đậu Bạc Thủ Công</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue-deep: #0a2458;
+      --blue-royal: #143f8f;
+      --blue-bright: #2563eb;
+      --dark-bg: #0b0f19;
+      --dark-card: #121826;
+      --dark-elevated: #192235;
+      --silver-light: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--dark-bg);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .nav-blue-gradient {
+      background: linear-gradient(135deg, #09204d 0%, #123b8a 55%, #1a4fb0 100%);
+    }
+
+    .product-card {
+      background: linear-gradient(180deg, #131a2a 0%, #0e1421 100%);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(59, 130, 246, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(20, 63, 143, 0.45);
+    }
+
+    @keyframes qrLoadingSlide {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+    .qr-loading-bar {
+      position: relative;
+      overflow: hidden;
+      background: rgba(30, 58, 138, 0.35);
+    }
+    .qr-loading-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg, transparent, #3b82f6, #93c5fd, #3b82f6, transparent);
+      animation: qrLoadingSlide 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== STICKY BLUE HEADER / MENU ==================== -->
+  <header class="sticky top-0 z-40 nav-blue-gradient border-b border-blue-400/25 shadow-lg shadow-blue-950/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-white/10 border border-blue-300/30 flex items-center justify-center shadow-inner group-hover:bg-white/15 transition">
+            <svg class="w-6 h-6 text-blue-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif-display text-lg sm:text-xl font-bold tracking-wider text-white leading-none">CAO ĐẬU</div>
+            <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-blue-200/90 mt-0.5">Tinh Hoa Đậu Bạc</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a href="#bo-suu-tap" class="px-3.5 py-2 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10 hover:text-white transition">Bộ Sưu Tập</a>
+          <a href="#nghe-thuat" class="px-3.5 py-2 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10 hover:text-white transition">Nghệ Thuật Đậu Bạc</a>
+          <a href="#bai-viet" class="px-3.5 py-2 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10 hover:text-white transition">Bài Viết</a>
+          <a href="#quy-trinh" class="px-3.5 py-2 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10 hover:text-white transition">Thanh Toán &amp; Giao Hàng</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <button id="btnOpenAdmin" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-blue-300/30 text-xs sm:text-sm font-medium text-white transition cursor-pointer">
+            <i data-lucide="lock" class="w-4 h-4 text-blue-200"></i>
+            <span class="hidden sm:inline">Admin Sheet</span>
+            <span id="adminOrderBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-blue-500 text-white text-[11px] font-bold">0</span>
+          </button>
+
+          <button id="btnMobileMenu" type="button" aria-label="Mở menu" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0a214f] border-t border-blue-400/20 px-4 py-3 space-y-1">
+      <a href="#bo-suu-tap" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10">Bộ Sưu Tập Đậu Bạc</a>
+      <a href="#nghe-thuat" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10">Nghệ Thuật Đậu Bạc</a>
+      <a href="#bai-viet" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10">Bài Viết &amp; Lịch Sử Làng Nghề</a>
+      <a href="#quy-trinh" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-blue-50 hover:bg-white/10">Thanh Toán &amp; Giao Hàng</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden bg-[#080c14] border-b border-slate-800/80">
+    <div class="absolute inset-0">
+      <img id="heroBannerImg" src="images/hero.jpg" alt="Tuyệt tác trang sức đậu bạc thủ công CAO ĐẬU" class="w-full h-full object-cover object-center opacity-50" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#070b13] via-[#070b13]/85 to-[#0a2458]/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-950/80 border border-blue-500/40 text-blue-200 text-xs font-medium tracking-wide mb-5">
+          <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+          CAO ĐẬU • Di sản chế tác đậu bạc thủ công tinh xảo
+        </div>
+        <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight">
+          Nghệ Thuật <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-blue-200 to-slate-300">Đậu Bạc</span><br />
+          Tỉ Mỉ Từng Sợi Tơ Bạc
+        </h1>
+        <p class="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+          Mỗi món trang sức tại CAO ĐẬU là hàng trăm sợi bạc mảnh như tơ được nghệ nhân kéo, se xoắn và hàn đậu thủ công hoàn toàn bằng tay. Đặt mua trực tiếp nhanh gọn không cần tạo tài khoản.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#bo-suu-tap" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-900/50 transition">
+            <span>Khám Phá Sản Phẩm</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+          <button id="btnHeroGuide" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-sm transition cursor-pointer">
+            <i data-lucide="key-round" class="w-4 h-4 text-blue-400"></i>
+            <span>Vào Quản Trị (PIN)</span>
+          </button>
+        </div>
+
+        <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg pt-6 border-t border-slate-800/80">
+          <div>
+            <div class="text-lg sm:text-xl font-bold text-white">100%</div>
+            <div class="text-xs text-slate-400 mt-0.5">Đậu bạc thủ công</div>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-bold text-white">Bạc 999</div>
+            <div class="text-xs text-slate-400 mt-0.5">Kiểm định tuổi bạc</div>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-bold text-white">COD / QR</div>
+            <div class="text-xs text-slate-400 mt-0.5">Mua ngay ko cần login</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATEGORY MENU BAR (MÀU XANH DƯƠNG) ==================== -->
+  <section id="bo-suu-tap" class="pt-12 sm:pt-16 pb-20 bg-[#0b0f19]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Bộ Sưu Tập Độc Bản</span>
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-1.5">Tuyệt Tác Trang Sức CAO ĐẬU</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Nền tối tôn vinh sắc bạc tinh khiết và đường nét hoa văn đậu sợi nổi khối. Chọn sản phẩm để xem chi tiết hoặc bấm mua trực tiếp.
+        </p>
+      </div>
+
+      <!-- Royal Blue Filter & Search Bar -->
+      <div class="nav-blue-gradient rounded-2xl p-3 sm:p-4 border border-blue-400/25 shadow-xl shadow-blue-950/40 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-blue-200 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="searchInput" type="text" placeholder="Tìm nhẫn, vòng, trâm..." class="w-full sm:w-52 pl-9 pr-3 py-2 rounded-xl bg-[#091c42]/80 border border-blue-300/25 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-blue-300 transition" />
+            </div>
+            <select id="sortSelect" class="px-3 py-2 rounded-xl bg-[#091c42]/80 border border-blue-300/25 text-sm text-white focus:outline-none focus:border-blue-300 cursor-pointer">
+              <option value="featured">Nổi bật nhất</option>
+              <option value="price-asc">Giá: Thấp đến Cao</option>
+              <option value="price-desc">Giá: Cao đến Thấp</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid (Dark Luxury Backdrop) -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 rounded-2xl bg-[#111726] border border-slate-800">
+        <i data-lucide="sparkles" class="w-10 h-10 text-blue-400 mx-auto mb-3"></i>
+        <h3 class="text-lg font-semibold text-white">Không tìm thấy sản phẩm phù hợp</h3>
+        <p class="text-sm text-slate-400 mt-1">Thử đổi từ khóa hoặc chọn danh mục khác.</p>
+        <button id="btnResetFilter" type="button" class="mt-4 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium text-white transition cursor-pointer">Xem tất cả sản phẩm</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CRAFT HERITAGE SECTION ==================== -->
+  <section id="nghe-thuat" class="py-16 bg-[#080c15] border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Giá Trị Thủ Công</span>
+        <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white mt-2">Vì Sao Đậu Bạc Là Đỉnh Cao Kim Hoàn?</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#111827] border border-slate-800/90">
+          <div class="w-11 h-11 rounded-xl bg-blue-900/50 border border-blue-500/30 flex items-center justify-center text-blue-300 mb-4">
+            <i data-lucide="feather" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-white">Kéo Sợi Bạc Mảnh Như Tơ</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">Bạc nguyên chất được nung chảy, kéo rút qua hàng chục khuôn lỗ siêu nhỏ cho tới khi mảnh như sợi tóc rồi se xoắn tạo vân.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#111827] border border-slate-800/90">
+          <div class="w-11 h-11 rounded-xl bg-blue-900/50 border border-blue-500/30 flex items-center justify-center text-blue-300 mb-4">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-white">Hàn Đậu Từng Hạt Bạc Ly Ti</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">Nghệ nhân dùng nhíp xếp từng cánh hoa, chấm hàn tỉ mỉ dưới lửa đèn khò để các sợi bạc kết dính chắc chắn mà vẫn giữ độ thanh thoát.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#111827] border border-slate-800/90">
+          <div class="w-11 h-11 rounded-xl bg-blue-900/50 border border-blue-500/30 flex items-center justify-center text-blue-300 mb-4">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold text-white">Bảo Hành Sáng Bạc Trọn Đời</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">Mỗi sản phẩm CAO ĐẬU đi kèm hộp nhung cao cấp, thẻ chứng nhận tuổi bạc và chính sách vệ sinh, làm sáng miễn phí trọn đời.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BÀI VIẾT & LỊCH SỬ LÀNG NGHỀ ==================== -->
+  <section id="bai-viet" class="py-16 bg-[#0b0f19] border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Chuyện Nghề &amp; Ký Ức</span>
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-1.5">Bài Viết &amp; Lịch Sử Làng Nghề</h2>
+        </div>
+        <button id="btnWritePostShortcut" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-400/35 text-blue-200 text-xs sm:text-sm font-semibold transition cursor-pointer self-start md:self-auto">
+          <i data-lucide="pen-square" class="w-4 h-4"></i>
+          <span>Admin Đăng Bài Viết</span>
+        </button>
+      </div>
+
+      <!-- Royal Blue Article Category Bar -->
+      <div class="nav-blue-gradient rounded-2xl p-3 border border-blue-400/25 shadow-lg shadow-blue-950/40 mb-8">
+        <div id="articleCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+      </div>
+
+      <!-- Articles Grid -->
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty Articles State -->
+      <div id="articlesEmptyState" class="hidden text-center py-12 rounded-2xl bg-[#111726] border border-slate-800">
+        <i data-lucide="book-open" class="w-9 h-9 text-blue-400 mx-auto mb-2.5"></i>
+        <p class="text-sm text-slate-300 font-medium">Chưa có bài viết nào trong chuyên mục này.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHECKOUT & PAYMENT PROCESS ==================== -->
+  <section id="quy-trinh" class="py-16 bg-[#0b0f19] border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-gradient-to-br from-[#0e172a] to-[#111c33] border border-blue-500/20 p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Đặt Hàng Nhanh — Không Cần Đăng Nhập</span>
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white mt-2">Hai Hình Thức Thanh Toán Linh Hoạt</h2>
+            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+              Chỉ cần chọn món trang sức yêu thích, điền tên, số điện thoại và địa chỉ nhận hàng. Hệ thống tự động ghi nhận đơn về bảng quản trị Google Sheet của xưởng và gửi email xác nhận ngay khi khách chuyển khoản.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 shrink-0 lg:w-[460px]">
+            <div class="p-4 rounded-xl bg-[#0b1220] border border-slate-700/80">
+              <div class="flex items-center gap-2.5 text-blue-300 font-semibold text-sm">
+                <i data-lucide="truck" class="w-4 h-4"></i>
+                1. Thanh toán khi nhận (COD)
+              </div>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Giao hàng toàn quốc, mở hộp kiểm tra đúng mẫu đậu bạc tinh xảo mới thanh toán.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#0b1220] border border-blue-500/35">
+              <div class="flex items-center gap-2.5 text-blue-300 font-semibold text-sm">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                2. Chuyển khoản mã QR
+              </div>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">Quét VietQR điền sẵn số tiền &amp; mã đơn. Bấm "Đã chuyển khoản" để báo mail ngay cho chủ xưởng.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER (MÀU XANH DƯƠNG) ==================== -->
+  <footer class="nav-blue-gradient border-t border-blue-400/25 text-blue-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="font-serif-display text-xl font-bold text-white tracking-wider">CAO ĐẬU</div>
+          <p class="text-xs text-blue-200/80 mt-1">Xưởng Chế Tác Trang Sức Đậu Bạc Thủ Công • Hà Nội</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs text-blue-200">
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Hotline: 0988 686 999</span>
+          <span class="inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5"></i> contact@caodau.vn</span>
+        </div>
+      </div>
+      <div class="mt-6 pt-5 border-t border-blue-300/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/70">
+        <span>© 2026 CAO ĐẬU Silver Filigree. Bảo lưu mọi quyền.</span>
+        <span>Hỗ trợ kết nối Google Sheets &amp; Email thông báo tự động</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: CHI TIẾT SẢN PHẨM ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#101624] border border-blue-500/30 shadow-2xl">
+      <button id="btnCloseDetail" type="button" aria-label="Đóng" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-900/90 hover:bg-blue-600 text-slate-200 hover:text-white flex items-center justify-center border border-slate-700 transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="detailModalBody" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: FORM MUA HÀNG TRỰC TIẾP (KHÔNG CẦN LOGIN) ==================== -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#101624] border border-blue-500/35 shadow-2xl">
+      <div class="nav-blue-gradient px-6 py-4 flex items-center justify-between border-b border-blue-400/25">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-blue-200"></i>
+            Đặt Mua Trực Tiếp — CAO ĐẬU
+          </h3>
+          <p class="text-xs text-blue-200/90 mt-0.5">Không cần đăng nhập • Lưu thông tin trực tiếp cho xưởng xử lý</p>
+        </div>
+        <button id="btnCloseCheckout" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="p-6 space-y-5">
+        <div id="checkoutProductSummary" class="flex items-center gap-4 p-3.5 rounded-xl bg-[#0a0f1a] border border-slate-800"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="buyerName" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Họ và tên người mua <span class="text-rose-400">*</span></label>
+            <input id="buyerName" name="buyerName" type="text" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition" />
+          </div>
+          <div>
+            <label for="buyerPhone" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Số điện thoại <span class="text-rose-400">*</span></label>
+            <input id="buyerPhone" name="buyerPhone" type="tel" required placeholder="VD: 0912345678" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="buyerAddress" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Địa chỉ nhận hàng <span class="text-rose-400">*</span></label>
+          <input id="buyerAddress" name="buyerAddress" type="text" required placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition" />
+        </div>
+
+        <div>
+          <label for="buyerNote" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Ghi chú (tùy chọn)</label>
+          <input id="buyerNote" name="buyerNote" type="text" placeholder="VD: Giao giờ hành chính, gói quà tặng..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition" />
+        </div>
+
+        <div>
+          <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2.5">Chọn hình thức thanh toán <span class="text-rose-400">*</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="payment-option relative flex items-start gap-3 p-3.5 rounded-xl bg-[#0b1120] border-2 border-blue-500 cursor-pointer transition" data-method="COD">
+              <input type="radio" name="paymentMethod" value="COD" checked class="mt-1 accent-blue-500" />
+              <div>
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">
+                  <i data-lucide="truck" class="w-4 h-4 text-blue-400"></i>
+                  Nhận hàng rồi thanh toán
+                </div>
+                <div class="text-xs text-slate-400 mt-0.5">Thanh toán tiền mặt (COD) khi kiểm tra xong sản phẩm.</div>
+              </div>
+            </label>
+
+            <label class="payment-option relative flex items-start gap-3 p-3.5 rounded-xl bg-[#0b1120] border-2 border-slate-700 hover:border-blue-500/60 cursor-pointer transition" data-method="QR">
+              <input type="radio" name="paymentMethod" value="QR" class="mt-1 accent-blue-500" />
+              <div>
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">
+                  <i data-lucide="qr-code" class="w-4 h-4 text-blue-400"></i>
+                  Chuyển khoản qua QR
+                </div>
+                <div class="text-xs text-slate-400 mt-0.5">Quét mã VietQR, xác nhận chuyển khoản gửi mail báo shop.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="checkoutError" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs"></div>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-800">
+          <div class="text-sm text-slate-300">
+            Tổng thanh toán: <span id="checkoutTotalDisplay" class="text-xl font-bold text-blue-400 ml-1">0đ</span>
+          </div>
+          <button id="btnSubmitOrder" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-900/50 transition cursor-pointer">
+            <span id="btnSubmitOrderText">Xác Nhận Đặt Hàng</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: THANH TOÁN CHUYỂN KHOẢN QR ==================== -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-lg max-h-[94vh] overflow-y-auto rounded-2xl bg-[#101624] border border-blue-500/40 shadow-2xl">
+      <div class="nav-blue-gradient px-6 py-4 border-b border-blue-400/25 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="qr-code" class="w-5 h-5 text-blue-200"></i>
+            Chuyển Khoản Qua Mã QR
+          </h3>
+          <p class="text-xs text-blue-200 mt-0.5">Mã đơn: <span id="qrOrderCodeText" class="font-mono font-bold text-white"></span></p>
+        </div>
+        <div id="qrTimerBadge" class="px-2.5 py-1 rounded-lg bg-white/10 border border-blue-300/30 font-mono text-xs text-blue-100">15:00</div>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="flex flex-col items-center">
+          <div class="p-3.5 rounded-2xl bg-white shadow-xl shadow-blue-950/60 border-4 border-blue-500/30">
+            <img id="qrImage" src="" alt="Mã QR chuyển khoản ngân hàng" class="w-52 h-52 sm:w-56 sm:h-56 object-contain rounded-lg" />
+            <div id="qrSvgFallback" class="hidden w-52 h-52 sm:w-56 sm:h-56 flex flex-col items-center justify-center bg-slate-50 rounded-lg p-3 text-slate-900">
+              <svg viewBox="0 0 120 120" class="w-40 h-40">
+                <rect width="120" height="120" fill="#ffffff"/>
+                <rect x="8" y="8" width="32" height="32" fill="#0a2458" rx="3"/>
+                <rect x="13" y="13" width="22" height="22" fill="#ffffff" rx="2"/>
+                <rect x="18" y="18" width="12" height="12" fill="#0a2458" rx="1"/>
+                <rect x="80" y="8" width="32" height="32" fill="#0a2458" rx="3"/>
+                <rect x="85" y="13" width="22" height="22" fill="#ffffff" rx="2"/>
+                <rect x="90" y="18" width="12" height="12" fill="#0a2458" rx="1"/>
+                <rect x="8" y="80" width="32" height="32" fill="#0a2458" rx="3"/>
+                <rect x="13" y="85" width="22" height="22" fill="#ffffff" rx="2"/>
+                <rect x="18" y="90" width="12" height="12" fill="#0a2458" rx="1"/>
+                <path d="M48 10h8v8h-8zm12 0h12v6h-12zm-12 12h6v12h-6zm10 4h14v8H58zM10 48h10v8H10zm14 0h12v6H24zm20 0h8v14h-8zm14 4h14v10H58zm20-4h12v8H78zm18 0h14v12H96zM10 62h16v10H10zm20 2h10v8H30zm18 6h12v12H48zm18-2h10v10H66zm14 4h16v8H80zm20 0h12v14h-12zM48 88h14v8H48zm18 0h8v14h-8zm12 4h14v10H78zm-30 12h12v8H48zm32 2h16v6H80zm20-4h12v10h-12z" fill="#0f172a"/>
+              </svg>
+              <span class="text-[11px] font-semibold text-blue-900 mt-1">VietQR — CAO ĐẬU</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[#0a0f1a] border border-slate-800 divide-y divide-slate-800/80 text-sm">
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-slate-400 text-xs">Ngân hàng</span>
+            <span id="qrBankName" class="font-semibold text-white"></span>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-slate-400 text-xs">Chủ tài khoản</span>
+            <span id="qrAccountHolder" class="font-semibold text-white uppercase"></span>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-slate-400 text-xs">Số tài khoản</span>
+            <div class="flex items-center gap-2">
+              <span id="qrAccountNumber" class="font-mono font-bold text-blue-300"></span>
+              <button type="button" data-copy-target="qrAccountNumber" class="btn-copy px-2 py-0.5 rounded bg-blue-900/60 hover:bg-blue-700 text-[11px] text-blue-100 transition cursor-pointer">Copy</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-slate-400 text-xs">Số tiền</span>
+            <div class="flex items-center gap-2">
+              <span id="qrAmountText" class="font-bold text-emerald-400"></span>
+              <button type="button" data-copy-target="qrAmountRaw" class="btn-copy px-2 py-0.5 rounded bg-blue-900/60 hover:bg-blue-700 text-[11px] text-blue-100 transition cursor-pointer">Copy</button>
+              <span id="qrAmountRaw" class="hidden"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2.5">
+            <span class="text-slate-400 text-xs">Nội dung CK</span>
+            <div class="flex items-center gap-2">
+              <span id="qrTransferContent" class="font-mono font-bold text-amber-300"></span>
+              <button type="button" data-copy-target="qrTransferContent" class="btn-copy px-2 py-0.5 rounded bg-blue-900/60 hover:bg-blue-700 text-[11px] text-blue-100 transition cursor-pointer">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Loading Bar -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-blue-300 font-medium flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+              <span id="qrLoadingStatusText">Đang chờ bạn hoàn tất chuyển khoản...</span>
+            </span>
+            <span class="text-slate-400">Tự động báo mail</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full qr-loading-bar border border-blue-500/30"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button id="btnQrExit" type="button" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold text-sm transition cursor-pointer">
+            Thoát
+          </button>
+          <button id="btnQrTransferred" type="button" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-900/50 flex items-center justify-center gap-2 transition cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Đã chuyển khoản</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: XÁC NHẬN ĐẶT HÀNG THÀNH CÔNG ==================== -->
+  <div id="successModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#101624] border border-blue-500/35 p-6 text-center shadow-2xl">
+      <div class="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="check-circle" class="w-8 h-8"></i>
+      </div>
+      <h3 id="successTitle" class="text-xl font-bold text-white">Đặt Hàng Thành Công!</h3>
+      <p id="successMessage" class="text-sm text-slate-300 mt-2 leading-relaxed"></p>
+      <div id="successDetails" class="mt-4 p-3.5 rounded-xl bg-[#0a0f1a] border border-slate-800 text-left text-xs space-y-1.5 text-slate-300"></div>
+      <div class="mt-6 flex gap-3">
+        <button id="btnSuccessViewSheet" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition cursor-pointer">Xem Sheet Admin</button>
+        <button id="btnSuccessClose" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition cursor-pointer">Tiếp tục xem hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ĐỌC BÀI VIẾT CHI TIẾT ==================== -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[#101624] border border-blue-500/35 shadow-2xl">
+      <button id="btnCloseArticle" type="button" aria-label="Đóng" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-900/90 hover:bg-blue-600 text-slate-200 hover:text-white flex items-center justify-center border border-slate-700 transition cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: XÁC THỰC MÃ PIN ADMIN ==================== -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="w-full max-w-sm rounded-2xl bg-[#101624] border border-blue-500/40 shadow-2xl overflow-hidden">
+      <div class="nav-blue-gradient px-5 py-4 flex items-center justify-between border-b border-blue-400/25">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-blue-200"></i>
+          Bảo Mật Chế Độ Admin
+        </h3>
+        <button id="btnClosePin" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="pinForm" class="p-6 space-y-4">
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Nhập mã PIN quản trị của <strong>CAO ĐẬU</strong> để xem đơn hàng Google Sheet, đổi ảnh sản phẩm từ máy và cấu hình thanh toán.
+        </p>
+        <div>
+          <label for="adminPinInput" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Mã PIN Admin</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="Nhập mã PIN..." class="w-full px-4 py-3 rounded-xl bg-[#0a0f1a] border border-slate-700 text-center text-lg font-mono tracking-[0.35em] text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition" />
+        </div>
+        <div id="pinErrorBox" class="hidden p-2.5 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs text-center"></div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-900/50 transition cursor-pointer">
+          Mở Khóa Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: ADMIN SHEET, ẢNH SẢN PHẨM & APPS SCRIPT ==================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm">
+    <div class="relative w-[96vw] max-w-[1440px] max-h-[92vh] flex flex-col rounded-2xl bg-[#101624] border border-blue-500/35 shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="nav-blue-gradient px-6 py-4 flex items-center justify-between border-b border-blue-400/25 shrink-0 gap-3">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="database" class="w-5 h-5 text-blue-200"></i>
+            Quản Trị CAO ĐẬU (Sheet, Ảnh Sản Phẩm &amp; Email)
+          </h3>
+          <p class="text-xs text-blue-200/90 mt-0.5">Đã xác thực bằng mã PIN • Thay ảnh từ máy trực tiếp hoặc đồng bộ Google Sheet</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnLockAdmin" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-600/80 border border-blue-300/30 text-xs font-medium text-white transition cursor-pointer">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Khóa Admin</span>
+          </button>
+          <button id="btnCloseAdmin" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 px-6 pt-3 bg-[#0c1220] border-b border-slate-800 shrink-0 overflow-x-auto">
+        <button type="button" data-admin-tab="orders" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-blue-500 text-white transition cursor-pointer whitespace-nowrap">
+          1. Bảng Đơn Hàng (Sheet)
+        </button>
+        <button type="button" data-admin-tab="products" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+          2. Ảnh &amp; Sản Phẩm Của Tôi
+        </button>
+        <button type="button" data-admin-tab="posts" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+          3. Đăng Bài Viết
+        </button>
+        <button type="button" data-admin-tab="config" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+          4. Cấu Hình Sheet &amp; QR
+        </button>
+        <button type="button" data-admin-tab="script" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition cursor-pointer whitespace-nowrap">
+          5. Code Google Apps Script
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="p-6 overflow-y-auto flex-1">
+        <!-- TAB 1: ORDERS TABLE -->
+        <div id="adminTabOrders" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-400">
+              Trạng thái đồng bộ: <span id="syncModeBadge" class="font-semibold text-amber-300">Chế độ xem trước (Chưa gắn URL Apps Script)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Xuất CSV mở bằng Google Sheet
+              </button>
+              <button id="btnClearOrders" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 text-xs font-medium transition cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                Xóa dữ liệu thử
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-[#0a0f1a]">
+            <table class="w-full min-w-[1160px] text-left text-[13px]">
+              <thead class="bg-[#121d33] text-blue-200 uppercase text-[11px] tracking-wider">
+                <tr>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Thời gian</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Mã đơn</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Tên người mua</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">SĐT</th>
+                  <th class="px-4 py-3.5 min-w-[180px] whitespace-nowrap">Địa chỉ</th>
+                  <th class="px-4 py-3.5 min-w-[230px] whitespace-nowrap">Sản phẩm</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Giá</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Thanh toán / Trạng thái</th>
+                  <th class="px-4 py-3.5 whitespace-nowrap">Mail báo chủ shop</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTbody" class="divide-y divide-slate-800/80 text-slate-300"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: CUSTOM IMAGES & PRODUCTS MANAGER -->
+        <div id="adminTabProducts" class="hidden space-y-6">
+          <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-xs text-blue-100 leading-relaxed">
+              <strong>Load ảnh trực tiếp từ máy tính của bạn:</strong> Bấm <em>Chọn ảnh từ máy</em> ở banner hoặc từng sản phẩm để thay ngay bằng ảnh thật của xưởng CAO ĐẬU. Khi chạy local, bạn cũng có thể thay trực tiếp file trong thư mục <code class="text-blue-300">images/</code>.
+            </div>
+            <button id="btnResetProducts" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-medium shrink-0 cursor-pointer">
+              Khôi phục mặc định
+            </button>
+          </div>
+
+          <!-- Hero Banner Picker -->
+          <div class="p-4 rounded-xl bg-[#0a0f1a] border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img id="adminHeroPreview" src="" alt="Banner preview" class="w-24 h-14 object-cover rounded-lg border border-slate-700" />
+              <div>
+                <div class="text-sm font-semibold text-white">Ảnh Banner Trang Chủ (Hero)</div>
+                <div class="text-xs text-slate-400">Tỷ lệ khuyên dùng 16:9 nền tối</div>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+              <i data-lucide="image-plus" class="w-4 h-4"></i>
+              <span>Chọn ảnh Banner từ máy</span>
+              <input id="inputHeroImage" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Add New Product -->
+          <div class="p-4 rounded-xl bg-[#0a0f1a] border border-blue-500/25 space-y-3">
+            <div class="text-sm font-semibold text-white flex items-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-blue-400"></i>
+              Thêm Sản Phẩm Mới (Chọn Ảnh Từ Máy)
+            </div>
+            <form id="addProductForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <input id="newProdName" type="text" required placeholder="Tên sản phẩm đậu bạc..." class="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+              <select id="newProdCat" class="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500">
+                <option value="Nhẫn Đậu Bạc">Nhẫn Đậu Bạc</option>
+                <option value="Vòng Tay">Vòng Tay</option>
+                <option value="Bông Tai">Bông Tai</option>
+                <option value="Dây Chuyền">Dây Chuyền</option>
+                <option value="Trâm & Cài Áo">Trâm &amp; Cài Áo</option>
+              </select>
+              <input id="newProdPrice" type="number" min="10000" step="10000" required placeholder="Giá bán (VNĐ), VD: 1500000" class="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+              <div class="flex items-center gap-2">
+                <label class="flex-1 text-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs text-blue-200 font-medium cursor-pointer truncate">
+                  <span id="newProdFileLabel">Chọn ảnh...</span>
+                  <input id="newProdImageInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">Thêm</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Products List -->
+          <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- TAB 3: ĐĂNG & QUẢN LÝ BÀI VIẾT -->
+        <div id="adminTabPosts" class="hidden space-y-6">
+          <div class="p-5 rounded-xl bg-[#0a0f1a] border border-blue-500/30 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div id="postFormHeading" class="text-sm font-semibold text-white flex items-center gap-2">
+                <i data-lucide="pen-tool" class="w-4 h-4 text-blue-400"></i>
+                Viết Bài Mới (Lịch Sử Làng Nghề, Bài Viết Cá Nhân...)
+              </div>
+              <button id="btnCancelEditPost" type="button" class="hidden px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition cursor-pointer">
+                Hủy chỉnh sửa
+              </button>
+            </div>
+
+            <form id="postEditorForm" class="space-y-3.5">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="md:col-span-2">
+                  <label for="postTitleInput" class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Tiêu đề bài viết <span class="text-rose-400">*</span></label>
+                  <input id="postTitleInput" type="text" required placeholder="VD: Câu chuyện 1.400 năm nghề đậu bạc Định Công..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label for="postCategoryInput" class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Chuyên mục</label>
+                  <select id="postCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500">
+                    <option value="Lịch sử làng nghề">Lịch sử làng nghề</option>
+                    <option value="Bài viết cá nhân">Bài viết cá nhân</option>
+                    <option value="Nghệ thuật đậu bạc">Nghệ thuật đậu bạc</option>
+                    <option value="Bảo quản bạc">Bảo quản bạc</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label for="postAuthorInput" class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Tác giả</label>
+                  <input id="postAuthorInput" type="text" value="Nghệ nhân CAO ĐẬU" placeholder="Tên người viết..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Ảnh bìa bài viết (chọn từ máy)</label>
+                  <div class="flex items-center gap-2">
+                    <label class="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs text-blue-200 font-medium cursor-pointer truncate transition">
+                      <i data-lucide="image-plus" class="w-4 h-4 shrink-0"></i>
+                      <span id="postCoverFileLabel" class="truncate">Chọn ảnh bìa...</span>
+                      <input id="postCoverInput" type="file" accept="image/*" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="postExcerptInput" class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Đoạn mở đầu / Tóm tắt (tùy chọn)</label>
+                <input id="postExcerptInput" type="text" placeholder="Tóm tắt ngắn hiển thị ngoài trang chủ (để trống sẽ tự trích từ nội dung)..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label for="postContentInput" class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Nội dung bài viết <span class="text-rose-400">*</span></label>
+                <textarea id="postContentInput" rows="6" required placeholder="Viết bài chia sẻ lịch sử làng nghề, tâm sự làm nghề, hướng dẫn giữ bạc sáng... (Xuống dòng để tách đoạn)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111827] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 leading-relaxed"></textarea>
+              </div>
+
+              <div class="flex justify-end">
+                <button id="btnSubmitPost" type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-900/50 transition cursor-pointer">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span id="btnSubmitPostText">Đăng Bài Viết</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-semibold text-white">Danh Sách Bài Viết Đã Đăng (<span id="adminPostCount">0</span>)</h4>
+              <button id="btnResetPosts" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 transition cursor-pointer">
+                Khôi phục bài mẫu
+              </button>
+            </div>
+            <div id="adminPostsList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CONFIG -->
+        <div id="adminTabConfig" class="hidden space-y-5 max-w-2xl">
+          <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-500/30 text-xs text-blue-200 leading-relaxed">
+            Dán đường dẫn Web App từ Google Apps Script (ở Tab 4) vào ô bên dưới. Khi có URL thật, mọi đơn hàng đặt trên web CAO ĐẬU sẽ gửi thẳng vào Google Sheet và tự động bắn Gmail cho người bán khi khách bấm <strong>"Đã chuyển khoản"</strong>.
+          </div>
+
+          <form id="configForm" class="space-y-4">
+            <div>
+              <label for="cfgScriptUrl" class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Google Apps Script Web App URL</label>
+              <input id="cfgScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0f1a] border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cfgSellerEmail" class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Email người bán nhận thông báo</label>
+                <input id="cfgSellerEmail" type="email" placeholder="contact@caodau.vn" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0f1a] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label for="cfgBankId" class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Mã Ngân Hàng (VietQR)</label>
+                <select id="cfgBankId" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0f1a] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500">
+                  <option value="MB">MB Bank (MB)</option>
+                  <option value="VCB">Vietcombank (VCB)</option>
+                  <option value="TCB">Techcombank (TCB)</option>
+                  <option value="ACB">ACB</option>
+                  <option value="BIDV">BIDV</option>
+                  <option value="ICB">VietinBank (ICB)</option>
+                  <option value="VPB">VPBank (VPB)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cfgAccountNo" class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Số tài khoản nhận tiền</label>
+                <input id="cfgAccountNo" type="text" placeholder="0988686999" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0f1a] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label for="cfgAccountName" class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Tên chủ tài khoản (không dấu)</label>
+                <input id="cfgAccountName" type="text" placeholder="XUONG DAU BAC CAO DAU" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0f1a] border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
+            </div>
+
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition cursor-pointer">
+              Lưu Cấu Hình
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 4: GOOGLE APPS SCRIPT CODE -->
+        <div id="adminTabScript" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-300 space-y-1">
+              <p class="font-semibold text-white">Cách triển khai backend miễn phí 100% trong 2 phút:</p>
+              <p>1. Tạo 1 Google Sheet mới → chọn <strong>Tiện ích mở rộng (Extensions) → Apps Script</strong>.</p>
+              <p>2. Dán đoạn code bên dưới vào file <code class="text-blue-300">Code.gs</code>, sửa lại <code class="text-blue-300">SELLER_EMAIL</code> thành email của bạn.</p>
+              <p>3. Bấm <strong>Triển khai (Deploy) → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi với tư cách: <em>Tôi</em>, Ai có quyền truy cập: <em>Bất kỳ ai</em>).</p>
+              <p>4. Copy URL Web App dán vào Tab 3 (hoặc biến <code class="text-blue-300">DEFAULT_CONFIG.scriptUrl</code> trong <code class="text-blue-300">index.html</code>).</p>
+            </div>
+            <button id="btnCopyAppsScript" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Copy Code.gs
+            </button>
+          </div>
+
+          <pre id="appsScriptCodeBlock" class="p-4 rounded-xl bg-[#070b13] border border-slate-800 text-xs text-blue-100 font-mono overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH MẶC ĐỊNH & MÃ PIN ADMIN
+    // =========================================================================
+    const ADMIN_PIN = "02111996";
+
+    const DEFAULT_HERO_IMAGE = "images/hero.jpg";
+
+    const DEFAULT_CONFIG = {
+      scriptUrl: "", // Dán URL Web App từ Google Apps Script (https://script.google.com/macros/s/.../exec)
+      sellerEmail: "contact@caodau.vn",
+      bankId: "MB",
+      accountNo: "0988686999",
+      accountName: "XUONG DAU BAC CAO DAU"
+    };
+
+    const BANK_NAMES = {
+      MB: "MB Bank",
+      VCB: "Vietcombank",
+      TCB: "Techcombank",
+      ACB: "ACB",
+      BIDV: "BIDV",
+      ICB: "VietinBank",
+      VPB: "VPBank"
+    };
+
+    // =========================================================================
+    // 2. DỮ LIỆU SẢN PHẨM ĐẬU BẠC THỦ CÔNG — CAO ĐẬU
+    // =========================================================================
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "CD-NHAN-01",
+        name: "Nhẫn Đậu Bạc Liên Hoa",
+        category: "Nhẫn Đậu Bạc",
+        price: 1650000,
+        oldPrice: 1950000,
+        purity: "Bạc Ta 999",
+        weight: "6.8 gram",
+        craftHours: "18 giờ thủ công",
+        badge: "Bán chạy nhất",
+        image: "images/sp1-nhan-lien-hoa.jpg",
+        variants: ["Size 12 (Nữ nhỏ)", "Size 14 (Phổ thông)", "Size 16 (Vừa)", "Chỉnh size theo yêu cầu"],
+        shortDesc: "Cánh sen đa tầng kết từ sợi bạc kéo mảnh 0.2mm, nhụy sen hàn hạt đậu nổi khối sắc nét.",
+        description: "Lấy cảm hứng từ quốc hoa Việt Nam, Nhẫn Đậu Bạc Liên Hoa được nghệ nhân CAO ĐẬU chế tác hoàn toàn thủ công. Từng cánh sen uốn lượn mềm mại bằng sợi bạc ta 999 se xoắn mịn, tạo hiệu ứng ánh sáng lấp lánh tinh tế mà không cần đính đá."
+      },
+      {
+        id: "CD-VONG-02",
+        name: "Vòng Tay Đậu Bạc Cẩm Tú",
+        category: "Vòng Tay",
+        price: 3850000,
+        oldPrice: 4300000,
+        purity: "Bạc Ta 999",
+        weight: "28.5 gram",
+        craftHours: "42 giờ thủ công",
+        badge: "Tuyệt tác độc bản",
+        image: "images/sp2-vong-cam-tu.jpg",
+        variants: ["Ni tay 52-54mm", "Ni tay 55-57mm", "Bản hở tự điều chỉnh"],
+        shortDesc: "Vòng kiềng bản rộng chạm ren hoa văn cổ điển, viền bện thừng bạc chắc chắn và sang trọng.",
+        description: "Vòng Tay Đậu Bạc Cẩm Tú là điểm nhấn hoàn hảo cho áo dài và trang phục dạ tiệc. Kết cấu rỗng tinh xảo giúp vòng nhẹ tay dù bản rộng, từng đường xoắn ốc đối xứng đạt độ cân bằng tuyệt đối."
+      },
+      {
+        id: "CD-BONG-03",
+        name: "Bông Tai Đậu Bạc Giọt Lệ",
+        category: "Bông Tai",
+        price: 1490000,
+        oldPrice: 1750000,
+        purity: "Bạc S925 Cao Cấp",
+        weight: "7.4 gram / đôi",
+        craftHours: "16 giờ thủ công",
+        badge: "Mới ra mắt",
+        image: "images/sp3-bong-tai-giot-le.jpg",
+        variants: ["Móc cài truyền thống", "Chuôi đẩy chốt bạc"],
+        shortDesc: "Dáng giọt lệ thanh mảnh đính tua rua hạt bạc chuyển động nhẹ nhàng theo từng bước đi.",
+        description: "Thiết kế dáng đèn chùm giọt lệ với họa tiết ren bạc xuyên thấu giúp gương mặt thanh thoát hơn. Trọng lượng được cân chỉnh nhẹ êm tai, phù hợp đeo cả ngày dài."
+      },
+      {
+        id: "CD-DAY-04",
+        name: "Dây Chuyền Đậu Bạc Mạn Đà La",
+        category: "Dây Chuyền",
+        price: 2690000,
+        oldPrice: 3100000,
+        purity: "Bạc Ta 999",
+        weight: "16.2 gram",
+        craftHours: "28 giờ thủ công",
+        badge: "Được yêu thích",
+        image: "images/sp4-day-chuyen-mandala.jpg",
+        variants: ["Dây dài 45cm", "Dây dài 50cm", "Dây dài 55cm"],
+        shortDesc: "Mặt tròn hoa văn đồng tâm kết hợp kỹ thuật chấm hạt bạc tạo chiều sâu 3D huyền bí.",
+        description: "Mặt dây chuyền tròn biểu trưng cho sự viên mãn, được ghép từ hơn 180 chi tiết sợi bạc cuộn nhỏ li ti. Đi kèm dây xích xoắn bạc nguyên chất chắc chắn, nổi bật trên nền trang phục tối màu."
+      },
+      {
+        id: "CD-TRAM-05",
+        name: "Trâm Cài Tóc Đậu Bạc Bạch Liên",
+        category: "Trâm & Cài Áo",
+        price: 2950000,
+        oldPrice: 3400000,
+        purity: "Bạc Ta 999",
+        weight: "21.0 gram",
+        craftHours: "36 giờ thủ công",
+        badge: "Chế tác giới hạn",
+        image: "images/sp5-tram-bach-lien.jpg",
+        variants: ["Trâm dài 15cm", "Trâm dài 17cm (Tóc dày)"],
+        shortDesc: "Đóa bạch liên nở rộ kèm nụ sen và 3 chuỗi quả cầu bạc đậu đung đưa đầy khí chất.",
+        description: "Trâm Cài Tóc Bạch Liên kết hợp phần thân trâm đúc đặc cứng cáp và bông sen đậu sợi 3 lớp mềm mại. Khi cài lên búi tóc, ba quả cầu bạc nhỏ rung nhẹ tạo vẻ đẹp cổ điển, quý phái."
+      },
+      {
+        id: "CD-CAI-06",
+        name: "Cài Áo Đậu Bạc Hồ Điệp",
+        category: "Trâm & Cài Áo",
+        price: 1890000,
+        oldPrice: 2200000,
+        purity: "Bạc S925 Cao Cấp",
+        weight: "11.5 gram",
+        craftHours: "22 giờ thủ công",
+        badge: "Quà tặng sang trọng",
+        image: "images/sp6-cai-ao-ho-diep.jpg",
+        variants: ["Kim cài ngang khóa an toàn", "Kèm hộp quà khắc tên"],
+        shortDesc: "Đôi cánh bướm xuyên thấu tinh xảo như ren lụa, tôn vẻ quý phái trên áo vest và áo dài.",
+        description: "Cài Áo Đậu Bạc Hồ Điệp tái hiện đường gân cánh bướm sống động bằng kỹ thuật se sợi bạc kép. Chốt cài khóa xoay chắc chắn bảo vệ vải lụa và len không bị xước."
+      }
+    ];
+
+    const CATEGORIES = ["Tất cả", "Nhẫn Đậu Bạc", "Vòng Tay", "Bông Tai", "Dây Chuyền", "Trâm & Cài Áo"];
+
+    const POST_CATEGORIES = ["Tất cả", "Lịch sử làng nghề", "Bài viết cá nhân", "Nghệ thuật đậu bạc", "Bảo quản bạc"];
+
+    const DEFAULT_POSTS = [
+      {
+        id: "POST-01",
+        title: "Hành Trình Làng Nghề Đậu Bạc Định Công Hơn 1.400 Năm",
+        category: "Lịch sử làng nghề",
+        author: "Nghệ nhân CAO ĐẬU",
+        createdAt: "20/12/2026",
+        cover: "images/hero.jpg",
+        excerpt: "Từ thế kỷ thứ VI với ba anh em họ Trần truyền nghề kim hoàn, nghệ thuật kéo sợi đậu bạc đã trở thành tinh hoa bậc nhất của đất Thăng Long.",
+        content: "Nghề đậu bạc Định Công (Hà Nội) là một trong những nghề kim hoàn cổ xưa và tinh xảo bậc nhất của người Việt. Tương truyền từ thời nhà Lý Nam Đế thế kỷ VI, ba anh em họ Trần sau khi học được bí quyết chế tác vàng bạc đã trở về truyền dạy cho dân làng, tạo nên bốn kỹ thuật trứ danh: trạm, đậu, trơn và đậu bạc.\n\nTrong đó, kỹ thuật đậu bạc đòi hỏi sự kiên nhẫn gần như tuyệt đối. Bạc nguyên chất sau khi nung chảy được kéo thành những sợi chỉ mảnh như tơ nhện, se xoắn đều tay rồi dùng nhíp uốn thành cánh hoa, lá sen, chim phượng. Sau cùng, người thợ chấm từng hạt bạc li ti và hàn kết nối dưới ngọn lửa nhỏ mà không làm chảy nát những sợi tơ mỏng manh ấy.\n\nTại CAO ĐẬU, mỗi món trang sức ra đời không chỉ là vật làm đẹp mà còn là cách giữ lửa cho một di sản thủ công Việt Nam bền bỉ qua hàng nghìn năm."
+      },
+      {
+        id: "POST-02",
+        title: "Chuyện Nghề Từ Xưởng CAO ĐẬU: Vì Sao Một Chiếc Nhẫn Mất Gần 20 Giờ?",
+        category: "Bài viết cá nhân",
+        author: "Chủ xưởng CAO ĐẬU",
+        createdAt: "22/12/2026",
+        cover: "images/sp1-nhan-lien-hoa.jpg",
+        excerpt: "Giữa thời đại đúc khuôn công nghiệp hàng loạt, vì sao chúng tôi vẫn chọn ngồi bên bàn đèn khò, uốn từng sợi bạc bằng tay suốt nhiều ngày liền?",
+        content: "Nhiều khách lần đầu cầm trên tay chiếc nhẫn đậu bạc Liên Hoa thường hỏi: sao nhìn nhẹ nhàng, thanh thoát thế mà lại mất gần 20 tiếng đồng hồ để hoàn thiện?\n\nCâu trả lời nằm ở bên trong từng cánh hoa. Nếu đúc máy, chỉ mất vài phút để ra hàng chục phôi giống hệt nhau, nhưng bề mặt sẽ đặc nặng và thiếu đi độ xuyên thấu sống động. Với đậu bạc thủ công, riêng công đoạn kéo sợi và se xoắn đã chiếm gần một buổi. Tiếp đó là dựng khung, xếp từng vòng xoắn đối xứng và chấm hàn từng điểm nhỏ bằng mắt thường.\n\nChỉ cần một tích tắc quá lửa, cả bông hoa có thể tan chảy và phải làm lại từ đầu. Chính sự tỉ mỉ và cái tâm đặt vào từng đường sợi ấy tạo nên linh hồn riêng cho mỗi sản phẩm tại CAO ĐẬU."
+      }
+    ];
+
+    // =========================================================================
+    // 3. MÃ NGUỒN GOOGLE APPS SCRIPT (BACKEND GHI GOOGLE SHEET + GỬI EMAIL)
+    // =========================================================================
+    const APPS_SCRIPT_TEMPLATE = `// ============================================================
+// GOOGLE APPS SCRIPT - BACKEND CAO ĐẬU (GOOGLE SHEET + EMAIL)
+// Dán toàn bộ code này vào Extensions -> Apps Script của Google Sheet
+// ============================================================
+
+const SHEET_NAME = "DonHangCaoDau";
+const SELLER_EMAIL = "thay-bang-email-cua-ban@gmail.com"; // <-- ĐỔI EMAIL NGƯỜI BÁN TẠI ĐÂY
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_NAME);
+
+    if (!sheet) {
+      sheet = ss.insertSheet(SHEET_NAME);
+      sheet.appendRow([
+        "Thời gian",
+        "Mã đơn hàng",
+        "Tên người mua",
+        "Số điện thoại",
+        "Địa chỉ",
+        "Sản phẩm",
+        "Số lượng",
+        "Tổng giá (VNĐ)",
+        "Hình thức thanh toán",
+        "Trạng thái",
+        "Ghi chú"
+      ]);
+      sheet.getRange(1, 1, 1, 11).setFontWeight("bold").setBackground("#123b8a").setFontColor("#ffffff");
+    }
+
+    const now = Utilities.formatDate(new Date(), "Asia/Ho_Chi_Minh", "dd/MM/yyyy HH:mm:ss");
+
+    if (data.action === "create_order") {
+      sheet.appendRow([
+        now,
+        data.orderCode || "",
+        data.buyerName || "",
+        "'" + (data.buyerPhone || ""),
+        data.buyerAddress || "",
+        data.productDisplay || "",
+        data.quantity || 1,
+        data.totalPrice || 0,
+        data.paymentMethod === "QR" ? "Chuyển khoản QR" : "Nhận hàng thanh toán (COD)",
+        data.status || "Chờ xác nhận",
+        data.note || ""
+      ]);
+
+      return ContentService.createTextOutput(
+        JSON.stringify({ ok: true, message: "Đã lưu đơn vào Google Sheet" })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (data.action === "confirm_transfer") {
+      const rows = sheet.getDataRange().getValues();
+      let updated = false;
+      for (let i = rows.length - 1; i >= 1; i--) {
+        if (String(rows[i][1]) === String(data.orderCode)) {
+          sheet.getRange(i + 1, 10).setValue("Khách báo ĐÃ CHUYỂN KHOẢN QR (" + now + ")");
+          updated = true;
+          break;
+        }
+      }
+
+      if (!updated) {
+        sheet.appendRow([
+          now,
+          data.orderCode || "",
+          data.buyerName || "",
+          "'" + (data.buyerPhone || ""),
+          data.buyerAddress || "",
+          data.productDisplay || "",
+          data.quantity || 1,
+          data.totalPrice || 0,
+          "Chuyển khoản QR",
+          "Khách báo ĐÃ CHUYỂN KHOẢN QR",
+          data.note || ""
+        ]);
+      }
+
+      const targetEmail = data.sellerEmail || SELLER_EMAIL;
+      const subject = "[CAO ĐẬU] Khách báo ĐÃ CHUYỂN KHOẢN - Đơn " + data.orderCode;
+      const htmlBody =
+        "<div style='font-family:Arial,sans-serif;max-width:600px;border:1px solid #dbeafe;border-radius:10px;overflow:hidden'>" +
+          "<div style='background:#123b8a;color:#fff;padding:16px 20px'>" +
+            "<h2 style='margin:0;font-size:18px'>CAO ĐẬU — Thông Báo Khách Đã Chuyển Khoản QR</h2>" +
+            "<p style='margin:4px 0 0;font-size:13px;opacity:0.9'>Mã đơn: <b>" + data.orderCode + "</b> • " + now + "</p>" +
+          "</div>" +
+          "<div style='padding:20px;background:#f8fafc;color:#0f172a;font-size:14px;line-height:1.6'>" +
+            "<p>Khách hàng vừa bấm <b>Đã chuyển khoản</b> trên website CAO ĐẬU. Vui lòng kiểm tra biến động số dư:</p>" +
+            "<table style='width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0'>" +
+              "<tr><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'><b>Người mua</b></td><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'>" + data.buyerName + "</td></tr>" +
+              "<tr><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'><b>Số điện thoại</b></td><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'>" + data.buyerPhone + "</td></tr>" +
+              "<tr><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'><b>Địa chỉ</b></td><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'>" + data.buyerAddress + "</td></tr>" +
+              "<tr><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'><b>Sản phẩm</b></td><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'>" + data.productDisplay + " (SL: " + data.quantity + ")</td></tr>" +
+              "<tr><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0'><b>Số tiền</b></td><td style='padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#047857;font-weight:bold'>" + Number(data.totalPrice).toLocaleString("vi-VN") + " đ</td></tr>" +
+              "<tr><td style='padding:8px 12px'><b>Nội dung CK</b></td><td style='padding:8px 12px;font-family:monospace;font-weight:bold'>" + data.orderCode + "</td></tr>" +
+            "</table>" +
+          "</div>" +
+        "</div>";
+
+      MailApp.sendEmail({
+        to: targetEmail,
+        subject: subject,
+        htmlBody: htmlBody
+      });
+
+      return ContentService.createTextOutput(
+        JSON.stringify({ ok: true, message: "Đã cập nhật Sheet và gửi mail tới " + targetEmail })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService.createTextOutput(
+      JSON.stringify({ ok: false, error: "Action không hợp lệ" })
+    ).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ ok: false, error: err.message })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // 4. STATE QUẢN LÝ ỨNG DỤNG
+    // =========================================================================
+    const state = {
+      activeCategory: "Tất cả",
+      searchQuery: "",
+      sortBy: "featured",
+      heroImage: DEFAULT_HERO_IMAGE,
+      products: DEFAULT_PRODUCTS.map(p => ({ ...p })),
+      selectedProduct: null,
+      selectedVariant: "",
+      selectedQty: 1,
+      activeOrder: null,
+      qrCountdownInterval: null,
+      qrSecondsLeft: 900,
+      adminUnlocked: false,
+      pendingAdminTab: "orders",
+      newProdImageData: "",
+      activePostCategory: "Tất cả",
+      posts: DEFAULT_POSTS.map(p => ({ ...p })),
+      editingPostId: null,
+      postCoverData: "",
+      config: { ...DEFAULT_CONFIG },
+      orders: []
+    };
+
+    function loadPersistedState() {
+      try {
+        const savedConfig = localStorage.getItem("caodau_config_v1");
+        if (savedConfig) state.config = { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
+
+        const savedOrders = localStorage.getItem("caodau_orders_v1");
+        if (savedOrders) state.orders = JSON.parse(savedOrders);
+
+        const savedHero = localStorage.getItem("caodau_hero_v1");
+        if (savedHero) state.heroImage = savedHero;
+
+        const savedProducts = localStorage.getItem("caodau_products_v1");
+        if (savedProducts) {
+          const parsed = JSON.parse(savedProducts);
+          if (Array.isArray(parsed) && parsed.length > 0) state.products = parsed;
+        }
+
+        const savedPosts = localStorage.getItem("caodau_posts_v1");
+        if (savedPosts) {
+          const parsedPosts = JSON.parse(savedPosts);
+          if (Array.isArray(parsedPosts)) state.posts = parsedPosts;
+        }
+      } catch (e) {
+        // Fallback in-memory when storage is unavailable
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem("caodau_config_v1", JSON.stringify(state.config));
+        localStorage.setItem("caodau_orders_v1", JSON.stringify(state.orders));
+        localStorage.setItem("caodau_hero_v1", state.heroImage);
+        localStorage.setItem("caodau_products_v1", JSON.stringify(state.products));
+        localStorage.setItem("caodau_posts_v1", JSON.stringify(state.posts));
+      } catch (e) {
+        showToast("Ảnh đã áp dụng trên trang (dung lượng bộ nhớ trình duyệt gần đầy).", "info");
+      }
+    }
+
+    // Đọc file ảnh người dùng chọn từ máy & nén nhẹ để hiển thị mượt + lưu localStorage
+    function readAndCompressImageFile(file, maxWidth = 900) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("File không phải định dạng ảnh."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("Không đọc được file ảnh."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 5. TIỆN ÍCH FORMAT, TOAST, COPY, API CALL
+    // =========================================================================
+    function formatVND(amount) {
+      return Number(amount || 0).toLocaleString("vi-VN") + "đ";
+    }
+
+    function generateOrderCode() {
+      const now = new Date();
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return "CD" + String(now.getDate()).padStart(2, "0") + String(now.getMonth() + 1).padStart(2, "0") + rand;
+    }
+
+    function formatNowVN() {
+      const d = new Date();
+      return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " " +
+             d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const styles = {
+        success: "bg-emerald-950/95 border-emerald-500/50 text-emerald-100",
+        error: "bg-rose-950/95 border-rose-500/50 text-rose-100",
+        info: "bg-[#0d2759]/95 border-blue-400/50 text-blue-50"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Đã sao chép: " + (text.length > 35 ? text.slice(0, 35) + "..." : text), "success");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Đã sao chép vào bộ nhớ tạm!", "success");
+      } catch (e) {
+        showToast("Không thể tự động sao chép, vui lòng bôi đen thủ công.", "error");
+      }
+      ta.remove();
+    }
+
+    async function syncToGoogleAppsScript(payload) {
+      const url = (state.config.scriptUrl || "").trim();
+      if (!url || !url.startsWith("https://")) {
+        return { syncedRemote: false, mode: "local" };
+      }
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            ...payload,
+            sellerEmail: state.config.sellerEmail
+          })
+        });
+        return { syncedRemote: true, mode: "remote" };
+      } catch (err) {
+        return { syncedRemote: false, mode: "error", error: err.message };
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDER HERO, DANH MỤC & SẢN PHẨM
+    // =========================================================================
+    function renderHero() {
+      document.getElementById("heroBannerImg").src = state.heroImage;
+      const preview = document.getElementById("adminHeroPreview");
+      if (preview) preview.src = state.heroImage;
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById("categoryTabs");
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat;
+        return `
+          <button type="button" data-category="${cat}" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+            active
+              ? "bg-white text-[#0a2458] font-semibold shadow-md"
+              : "bg-white/10 text-blue-100 hover:bg-white/20"
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.dataset.category;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function getFilteredProducts() {
+      let list = state.products.filter(p => {
+        const matchCat = state.activeCategory === "Tất cả" || p.category === state.activeCategory;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+      if (state.sortBy === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (state.sortBy === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+      const items = getFilteredProducts();
+
+      if (items.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = items.map(p => `
+        <article class="product-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-square bg-[#080c14] overflow-hidden group cursor-pointer btn-open-detail" data-id="${p.id}">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/90 via-transparent to-transparent opacity-80"></div>
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#0a2458]/90 border border-blue-400/30 text-[11px] font-semibold text-blue-100 backdrop-blur-sm">${p.purity}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700 text-[11px] font-medium text-slate-200 backdrop-blur-sm">${p.badge}</span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-black/50 backdrop-blur-sm">${p.category}</span>
+              <span class="px-2 py-0.5 rounded bg-black/50 backdrop-blur-sm">${p.craftHours}</span>
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-serif-display text-lg font-semibold text-white leading-snug cursor-pointer hover:text-blue-300 transition btn-open-detail" data-id="${p.id}">
+              ${p.name}
+            </h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed line-clamp-2 flex-1">
+              ${p.shortDesc}
+            </p>
+
+            <div class="mt-4 pt-4 border-t border-slate-800/80">
+              <div class="flex items-baseline gap-2.5 mb-3.5">
+                <span class="text-xl font-bold text-white">${formatVND(p.price)}</span>
+                ${p.oldPrice ? `<span class="text-xs text-slate-500 line-through">${formatVND(p.oldPrice)}</span>` : ""}
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-id="${p.id}" class="btn-open-detail px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition cursor-pointer">
+                  Xem chi tiết
+                </button>
+                <button type="button" data-id="${p.id}" class="btn-buy-now px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-md shadow-blue-950/60 transition cursor-pointer">
+                  Mua ngay
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".btn-open-detail").forEach(el => {
+        el.addEventListener("click", () => openProductDetail(el.dataset.id));
+      });
+      grid.querySelectorAll(".btn-buy-now").forEach(el => {
+        el.addEventListener("click", () => {
+          const prod = state.products.find(x => x.id === el.dataset.id);
+          if (prod) {
+            state.selectedProduct = prod;
+            state.selectedVariant = prod.variants[0];
+            state.selectedQty = 1;
+            openCheckoutModal();
+          }
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. CHI TIẾT SẢN PHẨM (MODAL)
+    // =========================================================================
+    function openProductDetail(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      state.selectedProduct = prod;
+      state.selectedVariant = prod.variants[0];
+      state.selectedQty = 1;
+
+      const body = document.getElementById("detailModalBody");
+      body.innerHTML = `
+        <div class="bg-[#080c14] p-5 sm:p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-slate-800">
+          <img src="${prod.image}" alt="${prod.name}" class="w-full max-w-md aspect-square object-cover rounded-xl border border-slate-800 shadow-2xl" />
+        </div>
+        <div class="p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-blue-900/60 border border-blue-500/30 text-blue-200 text-xs font-semibold">${prod.category}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs">${prod.purity}</span>
+            </div>
+            <h3 class="font-serif-display text-2xl font-bold text-white">${prod.name}</h3>
+            <div class="flex items-baseline gap-3 mt-2.5">
+              <span class="text-2xl font-bold text-blue-400">${formatVND(prod.price)}</span>
+              ${prod.oldPrice ? `<span class="text-sm text-slate-500 line-through">${formatVND(prod.oldPrice)}</span>` : ""}
+            </div>
+            <p class="text-sm text-slate-300 mt-3.5 leading-relaxed">${prod.description}</p>
+
+            <div class="grid grid-cols-3 gap-2.5 mt-4">
+              <div class="p-2.5 rounded-xl bg-[#0a0f1a] border border-slate-800">
+                <div class="text-[11px] text-slate-400">Chất liệu</div>
+                <div class="text-xs font-semibold text-white mt-0.5">${prod.purity}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#0a0f1a] border border-slate-800">
+                <div class="text-[11px] text-slate-400">Trọng lượng</div>
+                <div class="text-xs font-semibold text-white mt-0.5">${prod.weight}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#0a0f1a] border border-slate-800">
+                <div class="text-[11px] text-slate-400">Chế tác</div>
+                <div class="text-xs font-semibold text-white mt-0.5">${prod.craftHours}</div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Tùy chọn kích cỡ / phiên bản</div>
+              <div id="detailVariants" class="flex flex-wrap gap-2">
+                ${prod.variants.map((v, idx) => `
+                  <button type="button" data-variant="${v}" class="variant-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                    idx === 0 ? "bg-blue-600 border-blue-400 text-white" : "bg-[#0a0f1a] border-slate-700 text-slate-300 hover:border-blue-500"
+                  }">${v}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Số lượng</span>
+              <div class="inline-flex items-center rounded-xl bg-[#0a0f1a] border border-slate-700">
+                <button id="btnQtyMinus" type="button" class="px-3 py-1.5 text-slate-300 hover:text-white cursor-pointer">−</button>
+                <span id="detailQtyVal" class="px-3 py-1.5 text-sm font-semibold text-white min-w-[36px] text-center">1</span>
+                <button id="btnQtyPlus" type="button" class="px-3 py-1.5 text-slate-300 hover:text-white cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800">
+            <button id="btnDetailBuyDirect" type="button" class="w-full py-3.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-900/50 flex items-center justify-center gap-2 transition cursor-pointer">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span>Mua Trực Tiếp (<span id="detailSubtotal">${formatVND(prod.price)}</span>)</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll(".variant-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedVariant = btn.dataset.variant;
+          body.querySelectorAll(".variant-btn").forEach(b => {
+            const isSel = b.dataset.variant === state.selectedVariant;
+            b.className = `variant-btn px-3 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+              isSel ? "bg-blue-600 border-blue-400 text-white" : "bg-[#0a0f1a] border-slate-700 text-slate-300 hover:border-blue-500"
+            }`;
+          });
+        });
+      });
+
+      const updateQtyUI = () => {
+        document.getElementById("detailQtyVal").textContent = state.selectedQty;
+        document.getElementById("detailSubtotal").textContent = formatVND(prod.price * state.selectedQty);
+      };
+      document.getElementById("btnQtyMinus").addEventListener("click", () => {
+        if (state.selectedQty > 1) { state.selectedQty--; updateQtyUI(); }
+      });
+      document.getElementById("btnQtyPlus").addEventListener("click", () => {
+        if (state.selectedQty < 20) { state.selectedQty++; updateQtyUI(); }
+      });
+      document.getElementById("btnDetailBuyDirect").addEventListener("click", () => {
+        closeModal("detailModal");
+        openCheckoutModal();
+      });
+
+      openModal("detailModal");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. FORM ĐẶT HÀNG TRỰC TIẾP (COD & QR)
+    // =========================================================================
+    function openCheckoutModal() {
+      const prod = state.selectedProduct;
+      if (!prod) return;
+
+      const total = prod.price * state.selectedQty;
+      document.getElementById("checkoutProductSummary").innerHTML = `
+        <img src="${prod.image}" alt="${prod.name}" class="w-16 h-16 rounded-xl object-cover border border-slate-700 shrink-0" />
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-semibold text-white truncate">${prod.name}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${state.selectedVariant} • Số lượng: <strong class="text-white">${state.selectedQty}</strong></div>
+          <div class="text-sm font-bold text-blue-400 mt-1">${formatVND(prod.price)} / sp</div>
+        </div>
+      `;
+      document.getElementById("checkoutTotalDisplay").textContent = formatVND(total);
+      document.getElementById("checkoutError").classList.add("hidden");
+      updatePaymentRadioUI();
+      openModal("checkoutModal");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updatePaymentRadioUI() {
+      const selected = document.querySelector('input[name="paymentMethod"]:checked')?.value || "COD";
+      document.querySelectorAll(".payment-option").forEach(card => {
+        const isSel = card.dataset.method === selected;
+        card.classList.toggle("border-blue-500", isSel);
+        card.classList.toggle("bg-blue-950/30", isSel);
+        card.classList.toggle("border-slate-700", !isSel);
+      });
+      document.getElementById("btnSubmitOrderText").textContent =
+        selected === "QR" ? "Tiếp Tục Quét Mã QR" : "Xác Nhận Đặt Hàng (COD)";
+    }
+
+    async function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("checkoutError");
+      errBox.classList.add("hidden");
+
+      const buyerName = document.getElementById("buyerName").value.trim();
+      const buyerPhone = document.getElementById("buyerPhone").value.trim();
+      const buyerAddress = document.getElementById("buyerAddress").value.trim();
+      const note = document.getElementById("buyerNote").value.trim();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || "COD";
+
+      const cleanPhone = buyerPhone.replace(/\s+/g, "");
+      if (!/^(0|\+84)[0-9]{8,10}$/.test(cleanPhone)) {
+        errBox.textContent = "Số điện thoại chưa hợp lệ (vui lòng nhập số điện thoại Việt Nam, VD: 0912345678).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const prod = state.selectedProduct;
+      const totalPrice = prod.price * state.selectedQty;
+      const orderCode = generateOrderCode();
+      const orderObj = {
+        createdAt: formatNowVN(),
+        orderCode,
+        buyerName,
+        buyerPhone: cleanPhone,
+        buyerAddress,
+        note,
+        productId: prod.id,
+        productName: prod.name,
+        productDisplay: `${prod.name} (${state.selectedVariant})`,
+        quantity: state.selectedQty,
+        totalPrice,
+        paymentMethod,
+        status: paymentMethod === "QR" ? "Đang chờ chuyển khoản QR" : "Chờ xác nhận (COD)",
+        emailSent: false,
+        emailInfo: "—"
+      };
+
+      state.activeOrder = orderObj;
+      state.orders.unshift(orderObj);
+      persistState();
+      renderAdminOrders();
+
+      const submitBtn = document.getElementById("btnSubmitOrder");
+      submitBtn.disabled = true;
+
+      const syncRes = await syncToGoogleAppsScript({
+        action: "create_order",
+        ...orderObj
+      });
+
+      submitBtn.disabled = false;
+      closeModal("checkoutModal");
+
+      if (paymentMethod === "COD") {
+        showSuccessModal(
+          "Đặt Hàng COD Thành Công!",
+          syncRes.syncedRemote
+            ? "Thông tin đơn hàng đã được lưu vào Google Sheet của xưởng CAO ĐẬU. Xưởng sẽ gọi xác nhận trước khi giao."
+            : "Thông tin đơn hàng đã được ghi nhận vào Bảng Quản Trị (Sheet). Xưởng CAO ĐẬU sẽ liên hệ xác nhận giao hàng sớm nhất.",
+          orderObj
+        );
+        showToast("Đã lưu đơn hàng " + orderCode + " vào Sheet!", "success");
+      } else {
+        openQrPaymentModal(orderObj);
+      }
+    }
+
+    // =========================================================================
+    // 9. MODAL THANH TOÁN QR (LOADING BAR + ĐÃ CHUYỂN / THOÁT)
+    // =========================================================================
+    function openQrPaymentModal(order) {
+      const cfg = state.config;
+      const bankLabel = BANK_NAMES[cfg.bankId] || cfg.bankId;
+      document.getElementById("qrOrderCodeText").textContent = order.orderCode;
+      document.getElementById("qrBankName").textContent = bankLabel;
+      document.getElementById("qrAccountHolder").textContent = cfg.accountName;
+      document.getElementById("qrAccountNumber").textContent = cfg.accountNo;
+      document.getElementById("qrAmountText").textContent = formatVND(order.totalPrice);
+      document.getElementById("qrAmountRaw").textContent = String(order.totalPrice);
+      document.getElementById("qrTransferContent").textContent = order.orderCode;
+      document.getElementById("qrLoadingStatusText").textContent = "Đang chờ bạn hoàn tất chuyển khoản...";
+
+      const qrImg = document.getElementById("qrImage");
+      const qrFallback = document.getElementById("qrSvgFallback");
+      qrImg.classList.remove("hidden");
+      qrFallback.classList.add("hidden");
+
+      const vietQrUrl = `https://img.vietqr.io/image/${encodeURIComponent(cfg.bankId)}-${encodeURIComponent(cfg.accountNo)}-compact2.png?amount=${encodeURIComponent(order.totalPrice)}&addInfo=${encodeURIComponent(order.orderCode)}&accountName=${encodeURIComponent(cfg.accountName)}`;
+      qrImg.onerror = () => {
+        qrImg.classList.add("hidden");
+        qrFallback.classList.remove("hidden");
+      };
+      qrImg.src = vietQrUrl;
+
+      clearInterval(state.qrCountdownInterval);
+      state.qrSecondsLeft = 900;
+      updateQrTimerUI();
+      state.qrCountdownInterval = setInterval(() => {
+        state.qrSecondsLeft--;
+        if (state.qrSecondsLeft <= 0) {
+          clearInterval(state.qrCountdownInterval);
+          document.getElementById("qrTimerBadge").textContent = "00:00";
+          document.getElementById("qrLoadingStatusText").textContent = "Phiên QR đã hết hạn, bạn có thể bấm Thoát để đặt lại.";
+          return;
+        }
+        updateQrTimerUI();
+      }, 1000);
+
+      openModal("qrModal");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateQrTimerUI() {
+      const m = String(Math.floor(state.qrSecondsLeft / 60)).padStart(2, "0");
+      const s = String(state.qrSecondsLeft % 60).padStart(2, "0");
+      document.getElementById("qrTimerBadge").textContent = `${m}:${s}`;
+    }
+
+    function stopQrModal() {
+      clearInterval(state.qrCountdownInterval);
+      closeModal("qrModal");
+    }
+
+    async function handleQrTransferred() {
+      const order = state.activeOrder;
+      if (!order) return;
+
+      const btn = document.getElementById("btnQrTransferred");
+      btn.disabled = true;
+      document.getElementById("qrLoadingStatusText").textContent = "Đang gửi thông báo về email người bán...";
+
+      const target = state.orders.find(o => o.orderCode === order.orderCode);
+      if (target) {
+        target.status = "Khách báo ĐÃ CHUYỂN KHOẢN QR";
+        target.emailSent = true;
+        target.emailInfo = `Đã báo mail → ${state.config.sellerEmail}`;
+      }
+      persistState();
+      renderAdminOrders();
+
+      const syncRes = await syncToGoogleAppsScript({
+        action: "confirm_transfer",
+        ...order,
+        status: "Khách báo ĐÃ CHUYỂN KHOẢN QR"
+      });
+
+      btn.disabled = false;
+      stopQrModal();
+
+      showSuccessModal(
+        "Đã Gửi Xác Nhận Chuyển Khoản!",
+        syncRes.syncedRemote
+          ? `Hệ thống đã cập nhật Google Sheet và gửi email thông báo tới ${state.config.sellerEmail} để kiểm tra giao dịch.`
+          : `Đã ghi nhận trạng thái "Đã chuyển khoản" vào Bảng Quản Trị và kích hoạt luồng báo email tới ${state.config.sellerEmail} (gắn URL Apps Script ở mục Admin để gửi Gmail thật).`,
+        target || order
+      );
+      showToast("Đã gửi thông báo chuyển khoản tới " + state.config.sellerEmail, "success");
+    }
+
+    function handleQrExit() {
+      if (state.activeOrder) {
+        const target = state.orders.find(o => o.orderCode === state.activeOrder.orderCode);
+        if (target && target.status === "Đang chờ chuyển khoản QR") {
+          target.status = "Khách đã thoát màn QR";
+          persistState();
+          renderAdminOrders();
+        }
+      }
+      stopQrModal();
+      showToast("Đã thoát màn hình thanh toán QR.", "info");
+    }
+
+    function showSuccessModal(title, message, order) {
+      document.getElementById("successTitle").textContent = title;
+      document.getElementById("successMessage").textContent = message;
+      document.getElementById("successDetails").innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-400">Mã đơn:</span><span class="font-mono font-bold text-blue-300">${order.orderCode}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Người mua:</span><span class="text-white font-medium">${order.buyerName} (${order.buyerPhone})</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Sản phẩm:</span><span class="text-white text-right max-w-[60%]">${order.productDisplay} × ${order.quantity}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Tổng giá:</span><span class="text-emerald-400 font-bold">${formatVND(order.totalPrice)}</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Trạng thái:</span><span class="text-blue-200 font-medium">${order.status}</span></div>
+      `;
+      openModal("successModal");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 10. BẢO MẬT MÃ PIN & QUẢN TRỊ ADMIN (SHEET + ẢNH SẢN PHẨM)
+    // =========================================================================
+    function requestAdminAccess(targetTab = "orders") {
+      state.pendingAdminTab = targetTab;
+      if (state.adminUnlocked) {
+        renderAdminOrders();
+        renderAdminProducts();
+        renderAdminPosts();
+        switchAdminTab(targetTab);
+        openModal("adminModal");
+        return;
+      }
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("pinErrorBox").classList.add("hidden");
+      openModal("pinModal");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 80);
+    }
+
+    function handlePinSubmit(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById("adminPinInput").value.trim();
+      const errBox = document.getElementById("pinErrorBox");
+      if (inputVal === ADMIN_PIN) {
+        state.adminUnlocked = true;
+        closeModal("pinModal");
+        renderAdminOrders();
+        renderAdminProducts();
+        renderAdminPosts();
+        switchAdminTab(state.pendingAdminTab || "orders");
+        openModal("adminModal");
+        showToast("Đã mở khóa chế độ Quản trị CAO ĐẬU!", "success");
+      } else {
+        errBox.textContent = "Mã PIN không chính xác. Vui lòng thử lại.";
+        errBox.classList.remove("hidden");
+        document.getElementById("adminPinInput").select();
+      }
+    }
+
+    function renderAdminProducts() {
+      renderHero();
+      const wrap = document.getElementById("adminProductsList");
+      wrap.innerHTML = state.products.map(p => `
+        <div class="p-4 rounded-xl bg-[#0a0f1a] border border-slate-800 flex gap-3.5 items-start">
+          <img src="${p.image}" alt="${p.name}" class="w-20 h-20 rounded-xl object-cover border border-slate-700 shrink-0 bg-black" />
+          <div class="flex-1 min-w-0 space-y-2">
+            <input type="text" value="${p.name.replace(/"/g, "&quot;")}" data-edit-name="${p.id}" class="prod-name-input w-full px-2.5 py-1.5 rounded-lg bg-[#111827] border border-slate-700 text-xs font-semibold text-white focus:outline-none focus:border-blue-500" />
+            <div class="flex items-center gap-2">
+              <input type="number" min="10000" step="10000" value="${p.price}" data-edit-price="${p.id}" class="prod-price-input w-32 px-2.5 py-1 rounded-lg bg-[#111827] border border-slate-700 text-xs text-blue-300 font-semibold focus:outline-none focus:border-blue-500" />
+              <span class="text-[11px] text-slate-400">VNĐ</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-semibold cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Chọn ảnh từ máy</span>
+                <input type="file" accept="image/*" data-upload-id="${p.id}" class="prod-image-upload hidden" />
+              </label>
+              <button type="button" data-delete-id="${p.id}" class="prod-delete-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-rose-200 text-[11px] transition cursor-pointer">
+                Xóa
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll(".prod-image-upload").forEach(input => {
+        input.addEventListener("change", async e => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const dataUrl = await readAndCompressImageFile(file, 720);
+            const target = state.products.find(x => x.id === input.dataset.uploadId);
+            if (target) {
+              target.image = dataUrl;
+              persistState();
+              renderProducts();
+              renderAdminProducts();
+              showToast(`Đã cập nhật ảnh cho "${target.name}"!`, "success");
+            }
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        });
+      });
+
+      wrap.querySelectorAll(".prod-name-input").forEach(input => {
+        input.addEventListener("change", () => {
+          const target = state.products.find(x => x.id === input.dataset.editName);
+          if (target && input.value.trim()) {
+            target.name = input.value.trim();
+            persistState();
+            renderProducts();
+            showToast("Đã cập nhật tên sản phẩm.", "success");
+          }
+        });
+      });
+
+      wrap.querySelectorAll(".prod-price-input").forEach(input => {
+        input.addEventListener("change", () => {
+          const target = state.products.find(x => x.id === input.dataset.editPrice);
+          const val = Number(input.value);
+          if (target && val > 0) {
+            target.price = val;
+            persistState();
+            renderProducts();
+            showToast("Đã cập nhật giá bán.", "success");
+          }
+        });
+      });
+
+      wrap.querySelectorAll(".prod-delete-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.products.length <= 1) {
+            showToast("Cần giữ lại ít nhất 1 sản phẩm trên trang.", "error");
+            return;
+          }
+          state.products = state.products.filter(x => x.id !== btn.dataset.deleteId);
+          persistState();
+          renderProducts();
+          renderAdminProducts();
+          showToast("Đã xóa sản phẩm.", "info");
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminOrders() {
+      document.getElementById("adminOrderBadge").textContent = state.orders.length;
+
+      const syncBadge = document.getElementById("syncModeBadge");
+      if (state.config.scriptUrl && state.config.scriptUrl.startsWith("https://")) {
+        syncBadge.textContent = "Đã kết nối Google Apps Script thật";
+        syncBadge.className = "font-semibold text-emerald-400";
+      } else {
+        syncBadge.textContent = "Chế độ xem trước (Chưa gắn URL Apps Script)";
+        syncBadge.className = "font-semibold text-amber-300";
+      }
+
+      const tbody = document.getElementById("adminOrdersTbody");
+      if (state.orders.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="px-4 py-10 text-center text-slate-400">
+              Chưa có đơn hàng nào. Hãy bấm <strong>Mua ngay</strong> ở một sản phẩm để thử luồng lưu Google Sheet &amp; báo Mail.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = state.orders.map(o => `
+        <tr class="hover:bg-slate-900/60 transition">
+          <td class="px-4 py-3.5 whitespace-nowrap text-slate-400">${o.createdAt}</td>
+          <td class="px-4 py-3.5 font-mono font-semibold text-blue-300 whitespace-nowrap">${o.orderCode}</td>
+          <td class="px-4 py-3.5 font-medium text-white whitespace-nowrap">${o.buyerName}</td>
+          <td class="px-4 py-3.5 font-mono whitespace-nowrap">${o.buyerPhone}</td>
+          <td class="px-4 py-3.5 min-w-[180px] max-w-[260px]" title="${o.buyerAddress}">${o.buyerAddress}</td>
+          <td class="px-4 py-3.5 min-w-[230px] max-w-[300px]">${o.productDisplay} <span class="text-slate-400 font-medium">(×${o.quantity})</span></td>
+          <td class="px-4 py-3.5 font-bold text-emerald-400 whitespace-nowrap">${formatVND(o.totalPrice)}</td>
+          <td class="px-4 py-3.5 whitespace-nowrap">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-medium ${
+              o.status.includes("ĐÃ CHUYỂN")
+                ? "bg-emerald-950/80 text-emerald-300 border border-emerald-500/30"
+                : o.status.includes("thoát")
+                  ? "bg-slate-800 text-slate-400 border border-slate-700"
+                  : "bg-blue-950/80 text-blue-200 border border-blue-500/30"
+            }">${o.status}</span>
+          </td>
+          <td class="px-4 py-3.5 whitespace-nowrap text-xs ${o.emailSent ? "text-emerald-300 font-medium" : "text-slate-500"}">
+            ${o.emailInfo}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 10B. LOGIC BÀI VIẾT & ADMIN ĐĂNG BÀI
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderArticleCategories() {
+      const wrap = document.getElementById("articleCategoryTabs");
+      if (!wrap) return;
+      wrap.innerHTML = POST_CATEGORIES.map(cat => {
+        const active = state.activePostCategory === cat;
+        return `
+          <button type="button" data-post-cat="${cat}" class="post-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+            active
+              ? "bg-white text-[#0a2458] font-semibold shadow-md"
+              : "bg-white/10 text-blue-100 hover:bg-white/20"
+          }">${cat}</button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".post-cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activePostCategory = btn.dataset.postCat;
+          renderArticleCategories();
+          renderArticles();
+        });
+      });
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById("articlesGrid");
+      const empty = document.getElementById("articlesEmptyState");
+      if (!grid || !empty) return;
+
+      const list = state.posts.filter(p => state.activePostCategory === "Tất cả" || p.category === state.activePostCategory);
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map(post => `
+        <article class="product-card rounded-2xl overflow-hidden flex flex-col cursor-pointer btn-read-article" data-post-id="${post.id}">
+          <div class="relative aspect-[16/10] bg-[#080c14] overflow-hidden">
+            <img src="${post.cover || state.heroImage}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/90 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#0a2458]/90 border border-blue-400/30 text-[11px] font-semibold text-blue-100 backdrop-blur-sm">${escapeHtml(post.category)}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 mb-2">
+              <span>${escapeHtml(post.createdAt)}</span>
+              <span>•</span>
+              <span>${escapeHtml(post.author || "CAO ĐẬU")}</span>
+            </div>
+            <h3 class="font-serif-display text-lg font-semibold text-white leading-snug hover:text-blue-300 transition">
+              ${escapeHtml(post.title)}
+            </h3>
+            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed line-clamp-3 flex-1">
+              ${escapeHtml(post.excerpt || post.content.slice(0, 140) + "...")}
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-blue-400">
+              <span>Đọc toàn bộ bài viết</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".btn-read-article").forEach(card => {
+        card.addEventListener("click", () => openArticleModal(card.dataset.postId));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openArticleModal(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const paragraphs = String(post.content || "")
+        .split(/\n+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => `<p class="text-sm sm:text-[15px] text-slate-200 leading-7">${escapeHtml(line)}</p>`)
+        .join("");
+
+      document.getElementById("articleModalBody").innerHTML = `
+        <div class="relative h-56 sm:h-72 bg-[#080c14] overflow-hidden">
+          <img src="${post.cover || state.heroImage}" alt="${escapeHtml(post.title)}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#101624] via-[#101624]/40 to-transparent"></div>
+          <div class="absolute bottom-4 left-6 right-6">
+            <span class="inline-block px-3 py-1 rounded-lg bg-blue-600/90 text-white text-xs font-semibold mb-2">${escapeHtml(post.category)}</span>
+            <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-white leading-tight">${escapeHtml(post.title)}</h3>
+            <div class="text-xs text-blue-200/90 mt-2">${escapeHtml(post.author || "CAO ĐẬU")} • Đăng ngày ${escapeHtml(post.createdAt)}</div>
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-4">
+          ${paragraphs}
+        </div>
+      `;
+      openModal("articleModal");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function resetPostEditor() {
+      state.editingPostId = null;
+      state.postCoverData = "";
+      document.getElementById("postEditorForm").reset();
+      document.getElementById("postAuthorInput").value = "Nghệ nhân CAO ĐẬU";
+      document.getElementById("postCoverFileLabel").textContent = "Chọn ảnh bìa...";
+      document.getElementById("btnSubmitPostText").textContent = "Đăng Bài Viết";
+      document.getElementById("btnCancelEditPost").classList.add("hidden");
+      document.getElementById("postFormHeading").innerHTML = `<i data-lucide="pen-tool" class="w-4 h-4 text-blue-400"></i> Viết Bài Mới (Lịch Sử Làng Nghề, Bài Viết Cá Nhân...)`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAdminPosts() {
+      const countEl = document.getElementById("adminPostCount");
+      const listEl = document.getElementById("adminPostsList");
+      if (!listEl) return;
+      if (countEl) countEl.textContent = state.posts.length;
+
+      if (state.posts.length === 0) {
+        listEl.innerHTML = `<div class="p-6 rounded-xl bg-[#0a0f1a] border border-slate-800 text-center text-xs text-slate-400">Chưa có bài viết nào. Hãy viết bài đầu tiên ở khung trên!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.posts.map(p => `
+        <div class="p-3.5 rounded-xl bg-[#0a0f1a] border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.cover || state.heroImage}" alt="${escapeHtml(p.title)}" class="w-16 h-12 rounded-lg object-cover border border-slate-700 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-white truncate">${escapeHtml(p.title)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(p.category)} • ${escapeHtml(p.author || "CAO ĐẬU")} • ${escapeHtml(p.createdAt)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-view-post="${p.id}" class="btn-admin-view-post px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition cursor-pointer">Xem</button>
+            <button type="button" data-edit-post="${p.id}" class="btn-admin-edit-post px-2.5 py-1.5 rounded-lg bg-blue-600/80 hover:bg-blue-500 text-white text-xs font-medium transition cursor-pointer">Sửa</button>
+            <button type="button" data-del-post="${p.id}" class="btn-admin-del-post px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-rose-200 text-xs transition cursor-pointer">Xóa</button>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".btn-admin-view-post").forEach(btn => {
+        btn.addEventListener("click", () => {
+          closeModal("adminModal");
+          openArticleModal(btn.dataset.viewPost);
+        });
+      });
+
+      listEl.querySelectorAll(".btn-admin-edit-post").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const post = state.posts.find(x => x.id === btn.dataset.editPost);
+          if (!post) return;
+          state.editingPostId = post.id;
+          state.postCoverData = post.cover || "";
+          document.getElementById("postTitleInput").value = post.title;
+          document.getElementById("postCategoryInput").value = post.category;
+          document.getElementById("postAuthorInput").value = post.author || "Nghệ nhân CAO ĐẬU";
+          document.getElementById("postExcerptInput").value = post.excerpt || "";
+          document.getElementById("postContentInput").value = post.content || "";
+          document.getElementById("postCoverFileLabel").textContent = "Đổi ảnh bìa (tùy chọn)";
+          document.getElementById("btnSubmitPostText").textContent = "Lưu Cập Nhật Bài Viết";
+          document.getElementById("btnCancelEditPost").classList.remove("hidden");
+          document.getElementById("postFormHeading").innerHTML = `<i data-lucide="edit-3" class="w-4 h-4 text-amber-400"></i> Đang Chỉnh Sửa: ${escapeHtml(post.title)}`;
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+
+      listEl.querySelectorAll(".btn-admin-del-post").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.posts = state.posts.filter(x => x.id !== btn.dataset.delPost);
+          if (state.editingPostId === btn.dataset.delPost) resetPostEditor();
+          persistState();
+          renderArticles();
+          renderAdminPosts();
+          showToast("Đã xóa bài viết.", "info");
+        });
+      });
+    }
+
+    function handlePostSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById("postTitleInput").value.trim();
+      const category = document.getElementById("postCategoryInput").value;
+      const author = document.getElementById("postAuthorInput").value.trim() || "Nghệ nhân CAO ĐẬU";
+      const content = document.getElementById("postContentInput").value.trim();
+      const excerptInput = document.getElementById("postExcerptInput").value.trim();
+      if (!title || !content) return;
+
+      const excerpt = excerptInput || (content.replace(/\s+/g, " ").slice(0, 150) + (content.length > 150 ? "..." : ""));
+      const todayStr = new Date().toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+      if (state.editingPostId) {
+        const target = state.posts.find(x => x.id === state.editingPostId);
+        if (target) {
+          target.title = title;
+          target.category = category;
+          target.author = author;
+          target.excerpt = excerpt;
+          target.content = content;
+          if (state.postCoverData) target.cover = state.postCoverData;
+        }
+        showToast("Đã cập nhật bài viết thành công!", "success");
+      } else {
+        state.posts.unshift({
+          id: "POST-" + Date.now().toString().slice(-6),
+          title,
+          category,
+          author,
+          createdAt: todayStr,
+          cover: state.postCoverData || state.heroImage,
+          excerpt,
+          content
+        });
+        showToast("Đã đăng bài viết mới lên trang CAO ĐẬU!", "success");
+      }
+
+      persistState();
+      renderArticles();
+      renderAdminPosts();
+      resetPostEditor();
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        const active = btn.dataset.adminTab === tabName;
+        btn.classList.toggle("border-blue-500", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("text-slate-400", !active);
+      });
+      document.getElementById("adminTabOrders").classList.toggle("hidden", tabName !== "orders");
+      document.getElementById("adminTabProducts").classList.toggle("hidden", tabName !== "products");
+      document.getElementById("adminTabPosts").classList.toggle("hidden", tabName !== "posts");
+      document.getElementById("adminTabConfig").classList.toggle("hidden", tabName !== "config");
+      document.getElementById("adminTabScript").classList.toggle("hidden", tabName !== "script");
+    }
+
+    function populateConfigForm() {
+      document.getElementById("cfgScriptUrl").value = state.config.scriptUrl || "";
+      document.getElementById("cfgSellerEmail").value = state.config.sellerEmail || "";
+      document.getElementById("cfgBankId").value = state.config.bankId || "MB";
+      document.getElementById("cfgAccountNo").value = state.config.accountNo || "";
+      document.getElementById("cfgAccountName").value = state.config.accountName || "";
+    }
+
+    function exportOrdersCsv() {
+      if (state.orders.length === 0) {
+        showToast("Chưa có đơn hàng nào để xuất CSV.", "info");
+        return;
+      }
+      const headers = ["Thời gian", "Mã đơn", "Tên người mua", "SĐT", "Địa chỉ", "Sản phẩm", "SL", "Tổng giá", "Thanh toán", "Trạng thái", "Mail báo chủ shop"];
+      const rows = state.orders.map(o => [
+        o.createdAt, o.orderCode, o.buyerName, o.buyerPhone, o.buyerAddress,
+        o.productDisplay, o.quantity, o.totalPrice, o.paymentMethod, o.status, o.emailInfo
+      ].map(val => `"${String(val || "").replace(/"/g, '""')}"`).join(","));
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "don-hang-cao-dau.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Đã tải file CSV đơn hàng CAO ĐẬU!", "success");
+    }
+
+    // =========================================================================
+    // 11. MODAL HELPERS & INIT
+    // =========================================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      const anyOpen = ["detailModal", "checkoutModal", "qrModal", "successModal", "pinModal", "adminModal", "articleModal"]
+        .some(mid => !document.getElementById(mid).classList.contains("hidden"));
+      if (!anyOpen) document.body.style.overflow = "";
+    }
+
+    function initApp() {
+      loadPersistedState();
+      renderHero();
+      renderCategories();
+      renderProducts();
+      renderArticleCategories();
+      renderArticles();
+      renderAdminOrders();
+      renderAdminPosts();
+      populateConfigForm();
+      document.getElementById("appsScriptCodeBlock").textContent = APPS_SCRIPT_TEMPLATE;
+
+      document.getElementById("btnMobileMenu").addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        state.searchQuery = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("sortSelect").addEventListener("change", e => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("btnResetFilter").addEventListener("click", () => {
+        state.activeCategory = "Tất cả";
+        state.searchQuery = "";
+        state.sortBy = "featured";
+        document.getElementById("searchInput").value = "";
+        document.getElementById("sortSelect").value = "featured";
+        renderCategories();
+        renderProducts();
+      });
+
+      document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+        radio.addEventListener("change", updatePaymentRadioUI);
+      });
+      document.getElementById("checkoutForm").addEventListener("submit", handleCheckoutSubmit);
+
+      document.getElementById("btnQrTransferred").addEventListener("click", handleQrTransferred);
+      document.getElementById("btnQrExit").addEventListener("click", handleQrExit);
+      document.querySelectorAll(".btn-copy").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetEl = document.getElementById(btn.dataset.copyTarget);
+          if (targetEl) copyTextSafe(targetEl.textContent.trim());
+        });
+      });
+
+      document.getElementById("btnCloseDetail").addEventListener("click", () => closeModal("detailModal"));
+      document.getElementById("btnCloseCheckout").addEventListener("click", () => closeModal("checkoutModal"));
+      document.getElementById("btnSuccessClose").addEventListener("click", () => closeModal("successModal"));
+      document.getElementById("btnSuccessViewSheet").addEventListener("click", () => {
+        closeModal("successModal");
+        requestAdminAccess("orders");
+      });
+
+      // PIN & Admin controls
+      document.getElementById("btnOpenAdmin").addEventListener("click", () => requestAdminAccess("orders"));
+      document.getElementById("btnHeroGuide").addEventListener("click", () => requestAdminAccess("products"));
+      document.getElementById("btnClosePin").addEventListener("click", () => closeModal("pinModal"));
+      document.getElementById("pinForm").addEventListener("submit", handlePinSubmit);
+
+      document.getElementById("btnCloseAdmin").addEventListener("click", () => closeModal("adminModal"));
+      document.getElementById("btnLockAdmin").addEventListener("click", () => {
+        state.adminUnlocked = false;
+        closeModal("adminModal");
+        showToast("Đã khóa chế độ Admin.", "info");
+      });
+
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
+      });
+
+      // Custom Hero Image Picker
+      document.getElementById("inputHeroImage").addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await readAndCompressImageFile(file, 1200);
+          state.heroImage = dataUrl;
+          persistState();
+          renderHero();
+          showToast("Đã cập nhật ảnh Banner trang chủ!", "success");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      // Add New Product with Local Image
+      document.getElementById("newProdImageInput").addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          state.newProdImageData = await readAndCompressImageFile(file, 720);
+          document.getElementById("newProdFileLabel").textContent = file.name;
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      document.getElementById("addProductForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("newProdName").value.trim();
+        const category = document.getElementById("newProdCat").value;
+        const price = Number(document.getElementById("newProdPrice").value);
+        if (!name || !price) return;
+
+        const newItem = {
+          id: "CD-" + Date.now().toString().slice(-5),
+          name,
+          category,
+          price,
+          oldPrice: Math.round(price * 1.15),
+          purity: "Bạc Ta 999",
+          weight: "Chế tác chuẩn",
+          craftHours: "Thủ công CAO ĐẬU",
+          badge: "Mẫu mới",
+          image: state.newProdImageData || state.products[0].image,
+          variants: ["Tiêu chuẩn", "Chỉnh size theo yêu cầu"],
+          shortDesc: "Sản phẩm đậu bạc thủ công cao cấp do xưởng CAO ĐẬU chế tác.",
+          description: "Tuyệt tác trang sức đậu bạc thủ công CAO ĐẬU, chế tác tỉ mỉ từng sợi bạc tinh khiết, bảo hành làm sáng trọn đời."
+        };
+        state.products.unshift(newItem);
+        state.newProdImageData = "";
+        document.getElementById("addProductForm").reset();
+        document.getElementById("newProdFileLabel").textContent = "Chọn ảnh...";
+        persistState();
+        renderProducts();
+        renderAdminProducts();
+        showToast(`Đã thêm "${name}" lên trang trưng bày!`, "success");
+      });
+
+      document.getElementById("btnResetProducts").addEventListener("click", () => {
+        state.heroImage = DEFAULT_HERO_IMAGE;
+        state.products = DEFAULT_PRODUCTS.map(p => ({ ...p }));
+        persistState();
+        renderHero();
+        renderProducts();
+        renderAdminProducts();
+        showToast("Đã khôi phục ảnh & sản phẩm mặc định.", "info");
+      });
+
+      document.getElementById("configForm").addEventListener("submit", e => {
+        e.preventDefault();
+        state.config.scriptUrl = document.getElementById("cfgScriptUrl").value.trim();
+        state.config.sellerEmail = document.getElementById("cfgSellerEmail").value.trim() || DEFAULT_CONFIG.sellerEmail;
+        state.config.bankId = document.getElementById("cfgBankId").value;
+        state.config.accountNo = document.getElementById("cfgAccountNo").value.trim() || DEFAULT_CONFIG.accountNo;
+        state.config.accountName = document.getElementById("cfgAccountName").value.trim() || DEFAULT_CONFIG.accountName;
+        persistState();
+        renderAdminOrders();
+        showToast("Đã lưu cấu hình Google Sheet & VietQR!", "success");
+      });
+
+      document.getElementById("btnCopyAppsScript").addEventListener("click", () => {
+        copyTextSafe(APPS_SCRIPT_TEMPLATE);
+      });
+      document.getElementById("btnExportCsv").addEventListener("click", exportOrdersCsv);
+      document.getElementById("btnClearOrders").addEventListener("click", () => {
+        state.orders = [];
+        persistState();
+        renderAdminOrders();
+        showToast("Đã xóa danh sách đơn hàng thử nghiệm.", "info");
+      });
+
+      // Article modal & Admin post publisher listeners
+      document.getElementById("btnCloseArticle").addEventListener("click", () => closeModal("articleModal"));
+      document.getElementById("btnWritePostShortcut").addEventListener("click", () => requestAdminAccess("posts"));
+      document.getElementById("postEditorForm").addEventListener("submit", handlePostSubmit);
+      document.getElementById("btnCancelEditPost").addEventListener("click", resetPostEditor);
+      document.getElementById("postCoverInput").addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          state.postCoverData = await readAndCompressImageFile(file, 960);
+          document.getElementById("postCoverFileLabel").textContent = file.name;
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+      document.getElementById("btnResetPosts").addEventListener("click", () => {
+        state.posts = DEFAULT_POSTS.map(p => ({ ...p }));
+        resetPostEditor();
+        persistState();
+        renderArticles();
+        renderAdminPosts();
+        showToast("Đã khôi phục bài viết mẫu.", "info");
+      });
+
+      ["detailModal", "checkoutModal", "successModal", "pinModal", "adminModal", "articleModal"].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("click", e => {
+          if (e.target === el) closeModal(id);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
