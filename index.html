@@ -1863,8 +1863,8 @@
 
       const DEFAULT_CONFIG = {
         scriptUrl:
-          "https://script.google.com/macros/s/AKfycbwlhlmIFqcsR_qkVdI0gFZuiyorh592bv_kTNFes8ge8eTprHY8aap3W8p0eTF2M9JK/exec", // Dán URL Web App từ Google Apps Script (https://script.google.com/macros/s/.../exec)
-        sellerEmail: "contact@caodau.vn",
+          "https://script.google.com/macros/s/AKfycbwlhlmIFqcsR_qkVdI0gFZuiyorh592bv_kTNFes8ge8eTprHY8aap3W8p0eTF2M9JK/exec",
+        sellerEmail: "ygiangson@gmail.com",
         bankId: "MB",
         accountNo: "0988686999",
         accountName: "XUONG DAU BAC CAO DAU",
@@ -2319,8 +2319,20 @@ function doPost(e) {
       function loadPersistedState() {
         try {
           const savedConfig = localStorage.getItem("caodau_config_v1");
-          if (savedConfig)
-            state.config = { ...DEFAULT_CONFIG, ...JSON.parse(savedConfig) };
+          if (savedConfig) {
+            const parsedCfg = JSON.parse(savedConfig);
+            const validSavedUrl =
+              parsedCfg.scriptUrl &&
+              parsedCfg.scriptUrl.includes("script.google.com/macros/s/") &&
+              parsedCfg.scriptUrl.endsWith("/exec");
+            state.config = {
+              ...DEFAULT_CONFIG,
+              ...parsedCfg,
+              scriptUrl: validSavedUrl
+                ? parsedCfg.scriptUrl
+                : DEFAULT_CONFIG.scriptUrl,
+            };
+          }
 
           const savedOrders = localStorage.getItem("caodau_orders_v1");
           if (savedOrders) state.orders = JSON.parse(savedOrders);
@@ -2391,7 +2403,7 @@ function doPost(e) {
               canvas.height = h;
               const ctx = canvas.getContext("2d");
               ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL("image/jpeg", 0.82));
+              resolve(canvas.toDataURL("image/jpeg", 0.74));
             };
             img.onerror = () => resolve(ev.target.result);
             img.src = ev.target.result;
@@ -2565,14 +2577,18 @@ function doPost(e) {
         }
       }
 
-      // Đẩy sản phẩm, ảnh & bài viết từ Admin lên Google Sheet + Drive
+      // Đẩy sản phẩm, ảnh & bài viết từ Admin lên Google Sheet + Drive (đọc kết quả thật)
       async function syncStoreToCloud(silent = false) {
         const url = (state.config.scriptUrl || "").trim();
-        if (!url || !url.startsWith("https://")) {
+        if (
+          !url ||
+          !url.includes("script.google.com/macros/s/") ||
+          !url.endsWith("/exec")
+        ) {
           if (!silent)
             showToast(
-              "Chưa dán URL Google Apps Script ở Tab 4 nên mới lưu tạm trên máy này.",
-              "info",
+              "Link Apps Script chưa đúng định dạng .../exec. Kiểm tra lại ở Tab 4!",
+              "error",
             );
           return false;
         }
@@ -2582,9 +2598,8 @@ function doPost(e) {
           "Đang đồng bộ ảnh & dữ liệu lên Google Sheet / Drive...",
         );
         try {
-          await fetch(url, {
+          const res = await fetch(url, {
             method: "POST",
-            mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
               action: "sync_store",
@@ -2600,14 +2615,25 @@ function doPost(e) {
               },
             }),
           });
-          if (!silent)
+          const data = await res.json();
+          if (data && data.ok) {
+            if (!silent)
+              showToast(
+                "Đồng bộ thành công lên Google Sheet & Drive! Mọi máy mở web đều thấy ngay.",
+                "success",
+              );
+            await loadStoreFromCloud();
+            return true;
+          } else {
             showToast(
-              "Đã đồng bộ lên Google Sheet & Drive! Mọi máy mở web sẽ thấy dữ liệu mới.",
-              "success",
+              "Google Sheet báo lỗi: " +
+                ((data && data.error) || "Không rõ nguyên nhân"),
+              "error",
             );
-          return true;
+            return false;
+          }
         } catch (err) {
-          if (!silent) showToast("Lỗi đồng bộ Cloud: " + err.message, "error");
+          showToast("Lỗi gửi dữ liệu lên Apps Script: " + err.message, "error");
           return false;
         } finally {
           setGlobalLoading(false);
