@@ -6,6 +6,7 @@
     <title>CAO ĐẬU — Tinh Hoa Trang Sức Đậu Bạc Thủ Công</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -2911,6 +2912,8 @@ function capQuyenDrive() {
               scriptUrl: validSavedUrl
                 ? parsedCfg.scriptUrl
                 : DEFAULT_CONFIG.scriptUrl,
+              googleClientId:
+                parsedCfg.googleClientId || DEFAULT_CONFIG.googleClientId,
             };
           }
           const savedOrders = localStorage.getItem("caodau_orders_v3");
@@ -3158,6 +3161,10 @@ function capQuyenDrive() {
                 ...state.config,
                 ...data.publicConfig,
                 scriptUrl: url,
+                googleClientId:
+                  data.publicConfig.googleClientId ||
+                  state.config.googleClientId ||
+                  DEFAULT_CONFIG.googleClientId,
               };
 
             // Refresh current user's role if changed by Dev
@@ -3441,13 +3448,110 @@ function capQuyenDrive() {
 
       function openLoginModal(returnToCheckout = false) {
         state.returnToCheckoutAfterLogin = returnToCheckout;
-        document.getElementById("loginForm").reset();
-        document.getElementById("loginErrorBox").classList.add("hidden");
-        document.getElementById("loginPinWrap").classList.add("hidden");
-        document.getElementById("loginRoleHint").classList.add("hidden");
-        openModal("loginModal");
-        renderGoogleSignInButton();
-        if (window.lucide) lucide.createIcons();
+        const clientId = (
+          state.config.googleClientId ||
+          DEFAULT_CONFIG.googleClientId ||
+          ""
+        ).trim();
+        if (!clientId) {
+          showToast("Chưa dán googleClientId ở dòng DEFAULT_CONFIG!", "error");
+          return;
+        }
+        if (
+          !(
+            window.google &&
+            window.google.accounts &&
+            window.google.accounts.oauth2
+          )
+        ) {
+          showToast("Đang tải Google OAuth, bấm lại sau 1 giây...", "info");
+          return;
+        }
+
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: clientId,
+          scope: "openid email profile",
+          prompt: "select_account",
+          callback: async (tokenResp) => {
+            if (!tokenResp || !tokenResp.access_token) return;
+            const accessToken = tokenResp.access_token;
+            setGlobalLoading(true, "Đang đăng nhập tài khoản Google...");
+
+            let gProfile = null;
+            try {
+              const gRes = await fetch(
+                "https://www.googleapis.com/oauth2/v3/userinfo",
+                {
+                  headers: { Authorization: "Bearer " + accessToken },
+                },
+              );
+              if (gRes.ok) gProfile = await gRes.json();
+            } catch (e) {}
+
+            const cloudRes = await postToCloud({
+              action: "google_login",
+              accessToken,
+            });
+            setGlobalLoading(false);
+
+            const email = (
+              (cloudRes && cloudRes.user && cloudRes.user.email) ||
+              (gProfile && gProfile.email) ||
+              ""
+            )
+              .trim()
+              .toLowerCase();
+            if (!email) {
+              showToast("Không lấy được Gmail từ Google.", "error");
+              return;
+            }
+
+            const localUser = state.users.find(
+              (u) => u.email.toLowerCase() === email,
+            );
+            const role =
+              email === "ygiangson@gmail.com"
+                ? "dev"
+                : (cloudRes &&
+                    cloudRes.ok &&
+                    cloudRes.user &&
+                    cloudRes.user.role) ||
+                  (localUser ? localUser.role : "buyer");
+
+            const finalUser = {
+              email,
+              role,
+              name:
+                cloudRes?.user?.name || gProfile?.name || email.split("@")[0],
+              phone: cloudRes?.user?.phone || localUser?.phone || "",
+              address: cloudRes?.user?.address || localUser?.address || "",
+              picture: cloudRes?.user?.picture || gProfile?.picture || "",
+              idToken: accessToken,
+              authType: "google",
+            };
+
+            const idx = state.users.findIndex(
+              (u) => u.email.toLowerCase() === email,
+            );
+            if (idx >= 0)
+              state.users[idx] = { ...state.users[idx], ...finalUser };
+            else state.users.push({ ...finalUser });
+
+            state.currentUser = finalUser;
+            persistState();
+            renderAllUI();
+            showToast(
+              `Đăng nhập thành công (${role.toUpperCase()}): ${email}`,
+              "success",
+            );
+
+            if (state.returnToCheckoutAfterLogin && state.selectedProduct) {
+              state.returnToCheckoutAfterLogin = false;
+              openCheckoutModal();
+            }
+          },
+        });
+        tokenClient.requestAccessToken();
       }
 
       function updateLoginEmailRoleHint() {
