@@ -495,10 +495,10 @@
               Tuyệt Tác Trang Sức CAO ĐẬU BẠC
             </h2>
           </div>
-          <p class="text-sm text-slate-400 max-w-md">
+          <!-- <p class="text-sm text-slate-400 max-w-md">
             Nền tối tôn vinh sắc bạc tinh khiết và đường nét hoa văn đậu sợi nổi
             khối. Chọn sản phẩm để xem chi tiết hoặc bấm mua trực tiếp.
-          </p>
+          </p> -->
         </div>
 
         <!-- Royal Blue Filter & Search Bar -->
@@ -4073,6 +4073,16 @@
         }
       }
 
+      function getProductBadge(p) {
+        const raw = String(p.badge || "").trim();
+        if (!raw) return "";
+        if (raw.startsWith("Mẫu mới")) {
+          const ts = Number(raw.split("|")[1]);
+          if (!ts || Date.now() - ts > 24 * 60 * 60 * 1000) return "";
+          return "Mẫu mới";
+        }
+        return raw;
+      }
       const PRODUCTS_PER_PAGE = 12;
 
       function renderProducts() {
@@ -4136,18 +4146,15 @@
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/85 via-transparent to-transparent opacity-80"></div>
-                  <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
-                    <span class="px-2 py-0.5 rounded-md bg-[#0a2458]/90 border border-blue-400/30 text-[11px] font-semibold text-blue-100">${escapeHtml(p.purity)}</span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-700 text-[11px] font-medium text-slate-200">${escapeHtml(p.badge)}</span>
-                  </div>
+                  
+                  ${getProductBadge(p) ? `<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded-md bg-slate-950/80 border border-slate-700 text-[11px] font-medium text-slate-200">${escapeHtml(getProductBadge(p))}</span></div>` : ""}
                   <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] text-slate-200">
-                    <span class="px-2 py-0.5 rounded bg-black/55 truncate max-w-[55%]">${escapeHtml(p.category)}</span>
-                    <span class="px-2 py-0.5 rounded bg-black/55 truncate">${escapeHtml(p.craftHours)}</span>
+                    <span class="px-2 py-0.5 rounded bg-black/55 truncate max-w-[80%]">${escapeHtml(p.category)}</span>
                   </div>
                 </div>
                 <div class="p-4 flex-1 flex flex-col">
                   <h3 class="font-serif-display text-base sm:text-lg font-semibold text-white leading-snug cursor-pointer hover:text-blue-300 transition btn-open-detail" data-id="${p.id}">${escapeHtml(p.name)}</h3>
-                  <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2 flex-1">${escapeHtml(p.shortDesc)}</p>
+                  ${p.shortDesc && !p.shortDesc.includes("Sản phẩm đậu bạc thủ công cao cấp") ? `<p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2 flex-1">${escapeHtml(p.shortDesc)}</p>` : `<div class="flex-1"></div>`}
                   <div class="mt-3.5 pt-3.5 border-t border-slate-800/80">
                     <div class="flex items-baseline gap-2 mb-3">
                       <span class="text-lg sm:text-xl font-bold text-white">${formatVND(p.price)}</span>
@@ -4220,6 +4227,143 @@
             url.includes("/preview") ||
             /\.(mp4|webm|mov)(\?|$)/i.test(url))
         );
+      }
+
+      function attachDetailZoom() {
+        const stage = document.getElementById("detailMainStage");
+        if (!stage) return;
+        stage.style.position = "relative";
+        stage.style.userSelect = "none";
+        const img = stage.querySelector("img");
+        if (!img) {
+          stage.onmousedown = null;
+          stage.onmousemove = null;
+          stage.onmouseup = null;
+          stage.onmouseleave = null;
+          stage.ondragstart = null;
+          return;
+        }
+        img.draggable = false;
+        img.style.userSelect = "none";
+        stage.ondragstart = (e) => e.preventDefault();
+
+        const ZOOM = 2.8;
+        const LENS_SIZE = 230;
+        let zoomOn = false;
+        let isDragging = false;
+        let downX = 0;
+        let downY = 0;
+        let wasOnBeforeDown = false;
+
+        const hint = document.createElement("div");
+        hint.className =
+          "pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 border border-white/15 text-[11px] text-slate-200 backdrop-blur-sm";
+        hint.textContent = "Bấm hoặc giữ chuột trái để soi cận cảnh";
+        stage.appendChild(hint);
+        stage.style.cursor = "zoom-in";
+
+        const lens = document.createElement("div");
+        lens.style.display = "none";
+        lens.style.position = "absolute";
+        lens.style.zIndex = "30";
+        lens.style.width = LENS_SIZE + "px";
+        lens.style.height = LENS_SIZE + "px";
+        lens.style.overflow = "hidden";
+        lens.style.borderRadius = "14px";
+        lens.style.border = "2px solid rgba(96, 165, 250, 0.9)";
+        lens.style.boxShadow = "0 14px 40px rgba(0,0,0,0.85)";
+        lens.style.background = "#000";
+        lens.style.pointerEvents = "none";
+
+        const zoomImg = document.createElement("img");
+        zoomImg.src = img.src;
+        zoomImg.draggable = false;
+        zoomImg.referrerPolicy = "no-referrer";
+        zoomImg.style.maxWidth = "none";
+        zoomImg.style.maxHeight = "none";
+        zoomImg.style.display = "block";
+        zoomImg.style.objectFit = "cover";
+        zoomImg.style.pointerEvents = "none";
+        lens.appendChild(zoomImg);
+        stage.appendChild(lens);
+
+        const moveLens = (clientX, clientY) => {
+          const rect = stage.getBoundingClientRect();
+          const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+          const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+
+          const zW = rect.width * ZOOM;
+          const zH = rect.height * ZOOM;
+          zoomImg.style.width = zW + "px";
+          zoomImg.style.height = zH + "px";
+
+          const tx = Math.max(
+            LENS_SIZE - zW,
+            Math.min(0, LENS_SIZE / 2 - x * ZOOM),
+          );
+          const ty = Math.max(
+            LENS_SIZE - zH,
+            Math.min(0, LENS_SIZE / 2 - y * ZOOM),
+          );
+          zoomImg.style.transform = `translate(${tx}px, ${ty}px)`;
+
+          lens.style.left =
+            Math.max(
+              4,
+              Math.min(rect.width - LENS_SIZE - 4, x - LENS_SIZE / 2),
+            ) + "px";
+          lens.style.top =
+            Math.max(
+              4,
+              Math.min(rect.height - LENS_SIZE - 4, y - LENS_SIZE / 2),
+            ) + "px";
+        };
+
+        const setZoom = (on) => {
+          zoomOn = on;
+          lens.style.display = on ? "block" : "none";
+          stage.style.cursor = on ? "zoom-out" : "zoom-in";
+          hint.textContent = on
+            ? "Di chuột để soi • Bấm hoặc thả chuột để tắt"
+            : "Bấm hoặc giữ chuột trái để soi cận cảnh";
+        };
+
+        stage.onmousedown = (e) => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          wasOnBeforeDown = zoomOn;
+          isDragging = false;
+          downX = e.clientX;
+          downY = e.clientY;
+          if (!zoomOn) {
+            setZoom(true);
+            moveLens(e.clientX, e.clientY);
+          }
+        };
+
+        stage.onmousemove = (e) => {
+          if (!zoomOn) return;
+          if (
+            e.buttons === 1 &&
+            Math.hypot(e.clientX - downX, e.clientY - downY) > 6
+          ) {
+            isDragging = true;
+          }
+          moveLens(e.clientX, e.clientY);
+        };
+
+        stage.onmouseup = (e) => {
+          if (e.button !== 0) return;
+          if (isDragging || wasOnBeforeDown) {
+            setZoom(false);
+          }
+          isDragging = false;
+        };
+
+        stage.onmouseleave = () => {
+          isDragging = false;
+          setZoom(false);
+        };
       }
 
       function openProductDetail(productId) {
@@ -4359,6 +4503,7 @@
             const idx = Number(btn.dataset.mediaIdx);
             document.getElementById("detailMainStage").innerHTML =
               renderMainMedia(mediaList[idx]);
+            attachDetailZoom();
             body
               .querySelectorAll(".detail-thumb")
               .forEach(
@@ -4419,7 +4564,7 @@
             openProductDetail(el.dataset.id);
           }),
         );
-
+        attachDetailZoom();
         if (window.lucide) lucide.createIcons();
         openModal("detailModal");
       }
@@ -5775,15 +5920,14 @@
               purity: "Đậu bạc thủ công",
               weight: "Chế tác chuẩn",
               craftHours: "Thủ công CAO ĐẬU BẠC",
-              badge: "Mẫu mới",
+              badge: "Mẫu mới|" + Date.now(),
               image: firstImg,
               media: mediaUrls.length ? mediaUrls : [firstImg],
               variants: ["Tiêu chuẩn", "Chỉnh size theo yêu cầu"],
               shortDesc: desc
                 ? desc.slice(0, 95) + (desc.length > 95 ? "..." : "")
-                : "Sản phẩm đậu bạc thủ công cao cấp CAO ĐẬU BẠC.",
-              description:
-                desc || "Tuyệt tác trang sức đậu bạc thủ công CAO ĐẬU BẠC.",
+                : "",
+              description: desc || "",
             });
             state.newProdMediaList = [];
             document.getElementById("addProductForm").reset();
