@@ -403,9 +403,9 @@
             <p
               class="mt-5 text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-xl drop-shadow"
             >
-              Mỗi món trang sức tại CAO ĐẬU BẠC là hàng trăm sợi bạc 999 mảnh
-              như tơ được nghệ nhân kéo, se xoắn và hàn đậu thủ công hoàn toàn
-              bằng tay.
+              Mỗi món trang sức tại CAO ĐẬU BẠC là hàng trăm sợi bạc mảnh như tơ
+              được nghệ nhân kéo, se xoắn và hàn đậu thủ công hoàn toàn bằng
+              tay.
             </p>
 
             <div class="mt-8 flex flex-wrap items-center gap-3.5">
@@ -439,7 +439,7 @@
                 >
                 <span
                   class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-semibold"
-                  >Bạc Ta 999</span
+                  >Đậu bạc thủ công</span
                 >
               </div>
               <div class="grid grid-cols-3 gap-4 text-center">
@@ -454,9 +454,9 @@
                 <div
                   class="p-3 rounded-xl bg-white/[0.04] border border-white/10"
                 >
-                  <div class="text-xl font-bold text-sky-300">999</div>
+                  <div class="text-xl font-bold text-sky-300">Trọn đời</div>
                   <div class="text-[11px] text-slate-300 mt-0.5">
-                    Chuẩn tuổi bạc
+                    Bảo hành sáng bạc
                   </div>
                 </div>
                 <div
@@ -2462,7 +2462,7 @@
           category: "Nhẫn Đậu Bạc",
           price: 1650000,
           oldPrice: 1950000,
-          purity: "Bạc Ta 999",
+          purity: "Đậu bạc thủ công",
           weight: "6.8 gram",
           craftHours: "18 giờ thủ công",
           badge: "Bán chạy nhất",
@@ -2476,7 +2476,7 @@
           shortDesc:
             "Cánh sen đa tầng kết từ sợi bạc kéo mảnh 0.2mm, nhụy sen hàn hạt đậu nổi khối sắc nét.",
           description:
-            "Lấy cảm hứng từ quốc hoa Việt Nam, Nhẫn Đậu Bạc Liên Hoa được nghệ nhân CAO ĐẬU BẠC chế tác hoàn toàn thủ công. Từng cánh sen uốn lượn mềm mại bằng sợi bạc ta 999 se xoắn mịn.",
+            "Lấy cảm hứng từ quốc hoa Việt Nam, Nhẫn Đậu Bạc Liên Hoa được nghệ nhân CAO ĐẬU BẠC chế tác hoàn toàn thủ công. Từng cánh sen uốn lượn mềm mại bằng sợi Đậu bạc thủ công se xoắn mịn.",
         },
         {
           id: "CD-VONG-02",
@@ -2484,7 +2484,7 @@
           category: "Vòng Tay",
           price: 3850000,
           oldPrice: 4300000,
-          purity: "Bạc Ta 999",
+          purity: "Đậu bạc thủ công",
           weight: "28.5 gram",
           craftHours: "42 giờ thủ công",
           badge: "Tuyệt tác độc bản",
@@ -2522,7 +2522,7 @@
           category: "Dây Chuyền",
           price: 2690000,
           oldPrice: 3100000,
-          purity: "Bạc Ta 999",
+          purity: "Đậu bạc thủ công",
           weight: "16.2 gram",
           craftHours: "28 giờ thủ công",
           badge: "Được yêu thích",
@@ -2539,7 +2539,7 @@
           category: "Trâm & Cài Áo",
           price: 2950000,
           oldPrice: 3400000,
-          purity: "Bạc Ta 999",
+          purity: "Đậu bạc thủ công",
           weight: "21.0 gram",
           craftHours: "36 giờ thủ công",
           badge: "Chế tác giới hạn",
@@ -2767,7 +2767,7 @@
             res.products = prodSheet.getRange(2, 1, prodSheet.getLastRow() - 1, 13).getValues().filter(r => r[0] && r[1]).map(r => ({
               id: String(r[0]), name: String(r[1]), category: String(r[2] || "Nhẫn Đậu Bạc"),
               price: Number(r[3]) || 0, oldPrice: Number(r[4]) || 0,
-              purity: String(r[5] || "Bạc Ta 999"), weight: String(r[6] || "Chế tác chuẩn"),
+              purity: String(r[5] || "Đậu bạc thủ công"), weight: String(r[6] || "Chế tác chuẩn"),
               craftHours: String(r[7] || "Thủ công CAO ĐẬU BẠC"), badge: String(r[8] || "Độc bản"),
               image: String(r[9] || ""),
               variants: String(r[10] || "Tiêu chuẩn").split("|").map(s => s.trim()).filter(Boolean),
@@ -3009,7 +3009,7 @@
               prodSheet.clear();
               prodSheet.appendRow(["ID", "Tên", "Danh mục", "Giá", "Giá cũ", "Tuổi bạc", "Trọng lượng", "Chế tác", "Nhãn", "Ảnh URL", "Phiên bản", "Mô tả ngắn", "Mô tả chi tiết"]);
               data.products.forEach((p, idx) => {
-                prodSheet.appendRow([p.id || ("CD-" + idx), p.name || "", p.category || "Nhẫn Đậu Bạc", Number(p.price) || 0, Number(p.oldPrice) || 0, p.purity || "Bạc Ta 999", p.weight || "Chế tác chuẩn", p.craftHours || "Thủ công CAO ĐẬU BẠC", p.badge || "Độc bản", uploadImageIfBase64(p.image, "sp_" + idx), Array.isArray(p.variants) ? p.variants.join(" | ") : "Tiêu chuẩn", p.shortDesc || "", p.description || ""]);
+                prodSheet.appendRow([p.id || ("CD-" + idx), p.name || "", p.category || "Nhẫn Đậu Bạc", Number(p.price) || 0, Number(p.oldPrice) || 0, p.purity || "Đậu bạc thủ công", p.weight || "Chế tác chuẩn", p.craftHours || "Thủ công CAO ĐẬU BẠC", p.badge || "Độc bản", uploadImageIfBase64(p.image, "sp_" + idx), Array.isArray(p.variants) ? p.variants.join(" | ") : "Tiêu chuẩn", p.shortDesc || "", p.description || ""]);
               });
             }
 
@@ -4306,7 +4306,7 @@
               <!-- Hộp Cam kết / Ưu đãi kiểu PNJ -->
               <div class="rounded-xl bg-[#111827] border border-blue-500/25 p-4 space-y-2.5 text-xs text-slate-200">
                 <div class="font-semibold text-blue-300 uppercase tracking-wider text-[11px]">Cam kết từ xưởng CAO ĐẬU BẠC</div>
-                <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 100% ${escapeHtml(prod.purity || "Bạc Ta 999")} chế tác đậu sợi thủ công</div>
+                <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> 100% chế tác đậu sợi bạc thủ công</div>
                 <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Miễn phí giao hàng toàn quốc &amp; kiểm tra trước khi thanh toán</div>
                 <div class="flex items-center gap-2"><span class="text-emerald-400">✓</span> Bảo hành làm sáng &amp; hỗ trợ chỉnh size trọn đời</div>
               </div>
@@ -5772,7 +5772,7 @@
               category,
               price,
               oldPrice: Math.round(price * 1.15),
-              purity: "Bạc Ta 999",
+              purity: "Đậu bạc thủ công",
               weight: "Chế tác chuẩn",
               craftHours: "Thủ công CAO ĐẬU BẠC",
               badge: "Mẫu mới",
