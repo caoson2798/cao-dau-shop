@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
     <title>CAO ĐẬU BẠC — Tinh Hoa Trang Sức Đậu Bạc Thủ Công</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -107,6 +108,366 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #2563eb;
       }
+
+      /* ==================== LIGHT THEME (NỀN TRẮNG) ==================== */
+      html,
+      body {
+        color-scheme: light only;
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+      }
+
+      #bo-suu-tap,
+      #bai-viet,
+      #detailModal,
+      #articleModal,
+      #adminModal,
+      #adminModal > div {
+        background-color: #ffffff !important;
+      }
+
+      #nghe-thuat,
+      #quy-trinh {
+        background-color: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+      }
+
+      #quy-trinh > div > div {
+        background: linear-gradient(
+          135deg,
+          #eff6ff 0%,
+          #f8fafc 100%
+        ) !important;
+        border-color: #bfdbfe !important;
+      }
+
+      .product-card {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      }
+      .product-card:hover {
+        border-color: rgba(37, 99, 235, 0.55) !important;
+        box-shadow: 0 16px 32px -12px rgba(20, 63, 143, 0.18) !important;
+      }
+
+      /* Khung thẻ & modal nền sáng */
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal,
+          #userDropdownMenu
+        )
+        :is(
+          .bg-\[\#101624\],
+          .bg-\[\#0c1220\],
+          .bg-\[\#0b0d12\],
+          .bg-\[\#111827\],
+          .bg-\[\#111726\],
+          .bg-\[\#121826\]
+        ),
+      #userDropdownMenu,
+      #catDropdownPanel {
+        background-color: #ffffff !important;
+        border-color: #e2e8f0 !important;
+      }
+
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal
+        )
+        :is(
+          .bg-\[\#0a0f1a\],
+          .bg-\[\#0b1120\],
+          .bg-\[\#0b1220\],
+          .bg-\[\#0d1322\]
+        ) {
+        background-color: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+      }
+
+      /* Hộp thông báo nhẹ & nút xám */
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal
+        )
+        :is(
+          .bg-blue-950\/40,
+          .bg-blue-950\/50,
+          .bg-blue-900\/50,
+          .bg-blue-900\/60
+        ) {
+        background-color: #eff6ff !important;
+        border-color: #bfdbfe !important;
+        color: #1e3a8a !important;
+      }
+
+      :is(#checkoutModal, #adminModal, #buyerOrdersModal, #loginModal)
+        .bg-emerald-950\/30 {
+        background-color: #ecfdf5 !important;
+        border-color: #a7f3d0 !important;
+      }
+
+      :is(
+          #bo-suu-tap,
+          #bai-viet,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal
+        )
+        .bg-slate-800 {
+        background-color: #e2e8f0 !important;
+        border-color: #cbd5e1 !important;
+        color: #1e293b !important;
+      }
+
+      /* Input, select, textarea nền trắng chữ đậm */
+      :is(
+          #detailModal,
+          #checkoutModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal
+        )
+        :is(input, select, textarea) {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+
+      /* Bảng Admin nền sáng */
+      #adminModal thead {
+        background-color: #eff6ff !important;
+        color: #1e3a8a !important;
+      }
+      #adminModal tbody tr:hover {
+        background-color: #f1f5f9 !important;
+      }
+      #adminModal .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]),
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal,
+          #userDropdownMenu
+        )
+        :is(
+          .border-slate-800,
+          .border-slate-800\/80,
+          .border-slate-700,
+          .border-slate-700\/80
+        ) {
+        border-color: #e2e8f0 !important;
+      }
+
+      /* Đổi màu chữ tối trên nền trắng (trừ thanh xanh dương, nút màu, ảnh bìa & khung code) */
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal,
+          #userDropdownMenu,
+          #catDropdownPanel
+        )
+        .text-white:not(
+          .nav-blue-gradient *,
+          .bg-blue-600,
+          .bg-blue-600 *,
+          .bg-blue-600\/80,
+          .bg-blue-500,
+          .bg-emerald-600,
+          .bg-emerald-500,
+          .bg-rose-600,
+          #articleModalBody > div:first-child *,
+          #appsScriptCodeBlock
+        ) {
+        color: #0f172a !important;
+      }
+
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal,
+          #userDropdownMenu,
+          #catDropdownPanel
+        )
+        :is(.text-slate-100, .text-slate-200):not(
+          .nav-blue-gradient *,
+          .product-card > div:first-child *,
+          #detailMainStage *,
+          #articleModalBody > div:first-child *
+        ) {
+        color: #1e293b !important;
+      }
+
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal
+        )
+        .text-slate-300:not(
+          .nav-blue-gradient *,
+          .product-card > div:first-child *
+        ) {
+        color: #334155 !important;
+      }
+
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal
+        )
+        .text-slate-400:not(.nav-blue-gradient *) {
+        color: #64748b !important;
+      }
+
+      :is(
+          #bo-suu-tap,
+          #nghe-thuat,
+          #bai-viet,
+          #quy-trinh,
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #articleModal,
+          #loginModal,
+          #buyerOrdersModal,
+          #adminModal,
+          #editProfileModal,
+          #catDropdownPanel
+        )
+        :is(.text-blue-200, .text-blue-300, .text-blue-400, .text-sky-300):not(
+          .nav-blue-gradient *,
+          #articleModalBody > div:first-child *,
+          #appsScriptCodeBlock
+        ) {
+        color: #1d4ed8 !important;
+      }
+
+      :is(
+          #detailModal,
+          #checkoutModal,
+          #qrModal,
+          #successModal,
+          #buyerOrdersModal,
+          #adminModal
+        )
+        :is(.text-emerald-300, .text-emerald-400) {
+        color: #047857 !important;
+      }
+
+      :is(#qrModal, #adminModal) :is(.text-amber-200, .text-amber-300) {
+        color: #b45309 !important;
+      }
+
+      :is(#userDropdownMenu, #buyerOrdersModal, #adminModal)
+        :is(.text-rose-200, .text-rose-300) {
+        color: #be123c !important;
+      }
+
+      #adminModal .admin-tab-btn.border-blue-500 {
+        color: #1d4ed8 !important;
+      }
+
+      #catDropdownPanel button {
+        color: #1e293b !important;
+      }
+      #catDropdownPanel button:hover {
+        background-color: #f1f5f9 !important;
+      }
     </style>
   </head>
   <body class="antialiased selection:bg-blue-600 selection:text-white">
@@ -137,14 +498,16 @@
       class="sticky top-0 z-40 nav-blue-gradient border-b border-blue-400/25 shadow-lg shadow-blue-950/50"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+        <div
+          class="flex items-center justify-between h-16 sm:h-18 gap-2 sm:gap-3"
+        >
           <!-- Brand Logo -->
-          <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <a href="#top" class="flex items-center gap-2 sm:gap-3 group min-w-0">
             <div
-              class="w-10 h-10 rounded-xl bg-white/10 border border-blue-300/30 flex items-center justify-center shadow-inner group-hover:bg-white/15 transition"
+              class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/10 border border-blue-300/30 flex items-center justify-center shadow-inner group-hover:bg-white/15 transition shrink-0"
             >
               <svg
-                class="w-6 h-6 text-blue-100"
+                class="w-5 h-5 sm:w-6 sm:h-6 text-blue-100"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -158,14 +521,14 @@
                 <circle cx="12" cy="12" r="2.2" fill="currentColor" />
               </svg>
             </div>
-            <div>
+            <div class="min-w-0">
               <div
-                class="font-serif-display text-lg sm:text-xl font-bold tracking-wider text-white leading-none"
+                class="font-serif-display text-sm sm:text-xl font-bold tracking-wider text-white leading-none truncate"
               >
                 CAO ĐẬU BẠC
               </div>
               <div
-                class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-blue-200/90 mt-0.5"
+                class="text-[9px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-blue-200/90 mt-0.5 truncate"
               >
                 Tinh Hoa Đậu Bạc
               </div>
@@ -197,7 +560,8 @@
           </nav>
 
           <!-- Right Role-Based Controls -->
-          <div class="flex items-center gap-2">
+          <!-- Right Role-Based Controls -->
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <!-- Dashboard button: ONLY visible when logged in as DEV or ADMIN -->
             <button
               id="btnOpenAdmin"
@@ -220,7 +584,7 @@
             <button
               id="btnOpenLogin"
               type="button"
-              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white text-[#0a2458] hover:bg-blue-50 text-xs sm:text-sm font-semibold shadow-md transition cursor-pointer"
+              class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-white text-[#0a2458] hover:bg-blue-50 text-xs sm:text-sm font-semibold shadow-md transition cursor-pointer whitespace-nowrap shrink-0"
             >
               <svg
                 class="w-4 h-4 shrink-0"
@@ -244,7 +608,8 @@
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
                 />
               </svg>
-              <span>Đăng nhập Google</span>
+              <span class="sm:hidden">Đăng nhập</span>
+              <span class="hidden sm:inline">Đăng nhập Google</span>
             </button>
 
             <div id="userAccountPill" class="hidden relative items-center">
@@ -1720,10 +2085,11 @@
               </div>
             </div>
 
+            <!-- Giao diện BẢNG cho máy tính (md trở lên) -->
             <div
-              class="rounded-xl border border-slate-800 bg-[#0a0f1a] overflow-hidden"
+              class="hidden md:block rounded-xl border border-slate-800 bg-[#0a0f1a] overflow-x-auto"
             >
-              <table class="w-full table-fixed text-left text-xs">
+              <table class="w-full min-w-[860px] table-fixed text-left text-xs">
                 <thead
                   class="bg-[#121d33] text-blue-200 uppercase text-[11px] tracking-wide"
                 >
@@ -1744,6 +2110,9 @@
                 ></tbody>
               </table>
             </div>
+
+            <!-- Giao diện THẺ CARD cho điện thoại (nhỏ hơn md) -->
+            <div id="adminOrdersMobile" class="md:hidden space-y-3"></div>
           </div>
 
           <!-- TAB 2: ROLE MANAGEMENT (DEV: ADD/EDIT/DELETE ADMIN; ADMIN: ADD ADMIN) -->
@@ -4897,10 +5266,24 @@
         document.getElementById("adminOrderBadge").textContent =
           state.orders.length;
         const tbody = document.getElementById("adminOrdersTbody");
+        const mobileWrap = document.getElementById("adminOrdersMobile");
+
         if (state.orders.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-10 text-center text-slate-400">Chưa có đơn hàng nào.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-10 text-center text-slate-400">Chưa có đơn hàng nào.</td></tr>`;
+          if (mobileWrap) {
+            mobileWrap.innerHTML = `<div class="p-8 text-center text-xs text-slate-400 rounded-xl border border-slate-800 bg-[#0a0f1a]">Chưa có đơn hàng nào.</div>`;
+          }
           return;
         }
+
+        const getStatusColor = (st) =>
+          st === "Hoàn tất"
+            ? "text-emerald-300 border-emerald-500/40"
+            : st === "Đang giao"
+              ? "text-amber-300 border-amber-500/40"
+              : st === "Đã hủy"
+                ? "text-rose-300 border-rose-500/40"
+                : "text-blue-200 border-blue-500/40";
 
         tbody.innerHTML = state.orders
           .map((o) => {
@@ -4933,15 +5316,7 @@
             ${escapeHtml(o.paymentMethod)}
           </td>
           <td class="px-2.5 py-3">
-            <select data-status-order="${escapeHtml(o.orderCode)}" class="order-status-select w-full px-2 py-1.5 rounded-lg bg-[#111827] border border-slate-700 text-[11px] font-semibold ${
-              o.status === "Hoàn tất"
-                ? "text-emerald-300 border-emerald-500/40"
-                : o.status === "Đang giao"
-                  ? "text-amber-300 border-amber-500/40"
-                  : o.status === "Đã hủy"
-                    ? "text-rose-300 border-rose-500/40"
-                    : "text-blue-200 border-blue-500/40"
-            } cursor-pointer">
+            <select data-status-order="${escapeHtml(o.orderCode)}" class="order-status-select w-full px-2 py-1.5 rounded-lg bg-[#111827] border border-slate-700 text-[11px] font-semibold ${getStatusColor(o.status)} cursor-pointer">
               ${ORDER_STATUSES.map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
             </select>
           </td>
@@ -4950,31 +5325,77 @@
           })
           .join("");
 
-        tbody.querySelectorAll(".order-status-select").forEach((sel) => {
-          sel.addEventListener("change", async () => {
-            const code = sel.dataset.statusOrder;
-            const newStatus = sel.value;
-            const target = state.orders.find((x) => x.orderCode === code);
-            if (target) target.status = newStatus;
-            persistState();
-            renderAdminOrders();
-            renderBuyerOrders();
+        if (mobileWrap) {
+          mobileWrap.innerHTML = state.orders
+            .map((o) => {
+              const dt = formatOrderDateTime(o.createdAt);
+              return `
+          <div class="p-4 rounded-xl border border-slate-800 bg-[#0a0f1a] space-y-3 text-xs">
+            <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+              <div>
+                <div class="font-mono font-bold text-blue-300 text-sm">${escapeHtml(o.orderCode)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(dt.dateLine)}${dt.timeLine ? " • " + escapeHtml(dt.timeLine) : ""}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-bold text-emerald-400 text-sm">${formatVND(o.totalPrice)}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(o.paymentMethod)}</div>
+              </div>
+            </div>
 
-            setGlobalLoading(true, `Đang cập nhật trạng thái đơn ${code}...`);
-            const res = await postToCloud({
-              action: "update_order_status",
-              actorEmail: state.currentUser.email,
-              actorPin: state.currentUser.pin || "",
-              actorToken: state.currentUser.idToken || "",
-              orderCode: code,
-              status: newStatus,
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-white text-sm">${escapeHtml(o.buyerName || "—")}</span>
+                ${o.buyerPhone ? `<a href="tel:${escapeHtml(o.buyerPhone)}" class="font-mono font-semibold text-blue-300 underline shrink-0">${escapeHtml(o.buyerPhone)}</a>` : ""}
+              </div>
+              ${o.buyerEmail ? `<div class="text-[11px] text-slate-400 break-all">${escapeHtml(o.buyerEmail)}</div>` : ""}
+              <div class="text-[11px] text-slate-300 leading-relaxed">
+                <span class="text-slate-400">Địa chỉ:</span> ${escapeHtml(o.buyerAddress || "—")}
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-[#111827] border border-slate-800 text-slate-200">
+              <span class="font-medium">${escapeHtml(o.productDisplay)}</span>
+              <span class="text-slate-400 font-semibold"> (×${o.quantity})</span>
+            </div>
+
+            <div>
+              <select data-status-order="${escapeHtml(o.orderCode)}" class="order-status-select w-full px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs font-semibold ${getStatusColor(o.status)} cursor-pointer">
+                ${ORDER_STATUSES.map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        `;
+            })
+            .join("");
+        }
+
+        document
+          .querySelectorAll("#adminTabOrders .order-status-select")
+          .forEach((sel) => {
+            sel.addEventListener("change", async () => {
+              const code = sel.dataset.statusOrder;
+              const newStatus = sel.value;
+              const target = state.orders.find((x) => x.orderCode === code);
+              if (target) target.status = newStatus;
+              persistState();
+              renderAdminOrders();
+              renderBuyerOrders();
+
+              setGlobalLoading(true, `Đang cập nhật trạng thái đơn ${code}...`);
+              const res = await postToCloud({
+                action: "update_order_status",
+                actorEmail: state.currentUser.email,
+                actorPin: state.currentUser.pin || "",
+                actorToken: state.currentUser.idToken || "",
+                orderCode: code,
+                status: newStatus,
+              });
+              setGlobalLoading(false);
+              if (res && !res.ok && !res.offline)
+                showToast("Lỗi cập nhật CSDL: " + res.error, "error");
+              else showToast(`Đơn ${code} → ${newStatus}`, "success");
             });
-            setGlobalLoading(false);
-            if (res && !res.ok && !res.offline)
-              showToast("Lỗi cập nhật CSDL: " + res.error, "error");
-            else showToast(`Đơn ${code} → ${newStatus}`, "success");
           });
-        });
       }
 
       function renderAdminUsers() {
